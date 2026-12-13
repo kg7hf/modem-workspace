@@ -34,7 +34,9 @@ The [explainer index](docs/explainers/README.md) is the unified starting point
 for the station, 2G ALE and M110 algorithms, radio drivers, embedded framework,
 waveform tools and test system. Start with
 [one ALE screen, two station locations](docs/explainers/shared-ale-station.md)
-for the command, state and event paths shared by local and embedded operation.
+for the command, state and event paths shared by local and embedded operation. Then follow
+[the audio path](docs/explainers/audio-path.md) for sample flow, buffering,
+transmit sequencing and recovery.
 
 ## What this repository contains
 
