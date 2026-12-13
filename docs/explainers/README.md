@@ -23,6 +23,11 @@ the operator controls through the local or embedded station and back to the UI.
 It explains shared protocol behavior, host-specific integration, settings,
 results, events, disconnect policy and PC-owned history/reporting.
 
+[From radio audio to decoded message, and back to RF](audio-path.md) traces
+receive samples, channel boundaries, transmit preparation and drain, recording,
+monitoring and recovery. Its diagrams compare PC and embedded ownership and
+show why queued audio is different from completed playback.
+
 Then use the [terminal documentation index](https://github.com/kg7hf/modem-terminal/blob/main/docs/README.md)
 for operator instructions, provider APIs, serial transport and the ALE1 wire
 reference. The [firmware overview](https://github.com/kg7hf/modem-firmware/blob/main/README.md)
