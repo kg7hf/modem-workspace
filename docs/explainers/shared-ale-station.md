@@ -135,6 +135,33 @@ and no controller-loss hold. No transmission is required for this example.
    its receive context. The PC reads events through the same provider interface
    and updates the operator display, local history and eligible reporting work.
 
+The following diagram summarizes a successful Scan command. Result and state
+delivery use the regular bounded service path; each arrow does not imply an
+additional USB request or a new polling loop.
+
+```mermaid
+sequenceDiagram
+    participant UI as ALE screen
+    participant Worker as Controller worker and StationRuntime
+    participant Provider as Selected station provider
+    participant Station as PC engine or firmware station
+    UI->>Worker: Scan action
+    Worker->>Provider: submit(request with correlation and scope)
+    Provider-->>Worker: Provider admission
+    alt Local backend
+        Provider->>Station: Dispatch through local station adapter
+    else Embedded backend
+        Provider->>Station: Encode and send ALE1 Scan
+    end
+    Station->>Station: Check authority and admit scan intent
+    Station-->>Provider: Station result
+    Provider-->>Worker: poll_results(correlation and outcome)
+    Note over Station: Tuning and scan work continue
+    Station-->>Provider: Observed scan phase and confirmed channel
+    Provider-->>Worker: copy_snapshot(revision and freshness)
+    Worker-->>UI: Display copied state and available actions
+```
+
 The UI should use the current action availability and its reason when a command
 is unavailable. It should not infer readiness from the previous button press or
 from the presence of a COM port. See the

@@ -30,6 +30,24 @@ covers execution roles, startup, builds and board support;
 [its station service](https://github.com/kg7hf/modem-firmware/blob/main/services/ale_station/README.md)
 connects the wire operations to the embedded station.
 
+## Architecture and design references
+
+Use the block diagram in [the shared station walkthrough](shared-ale-station.md)
+to locate a responsibility, then follow the owning design below. The Scan
+sequence diagram shows how commands, results and observed state fit together.
+
+| Area | Public design documents | What to look for |
+|---|---|---|
+| Terminal and station backends | [Station session architecture](https://github.com/kg7hf/modem-terminal/blob/main/docs/architecture/station.md) | Worker ownership, local/remote provider lifetimes, settings and checked shutdown. |
+| Modem algorithms | [2G ALE architecture](https://github.com/kg7hf/modem-core/blob/main/docs/ale/README.md) and [M110A/B package design](https://github.com/kg7hf/modem-core/blob/main/docs/m110a/README.md) | Processing stages, streaming state, memory ownership and integration boundaries. |
+| Embedded station and radio | [Firmware architecture and roles](https://github.com/kg7hf/modem-firmware/blob/main/README.md) and [radio selection design](https://github.com/kg7hf/modem-firmware/blob/main/docs/design/radio-selection.md) | Station/device ownership, board responsibilities and explicit radio binding. |
+| Shared radio driver | [RadioControl integration](https://github.com/kg7hf/radio-control/blob/main/docs/public/integration.md) | Transport, clocks, operations, readiness and cleanup. |
+| Embedded framework | [Framework architecture](https://github.com/kg7hf/os-frameworks/blob/main/docs/architecture/os.framework.architecture.md) and [hardware operations](https://github.com/kg7hf/os-frameworks/blob/main/docs/design/os.framework.hardware.md) | Task and driver boundaries, DMA, timers, completion and buffer ownership. |
+| Waveform generation and channel models | [Documentation map and design references](https://github.com/kg7hf/waveform-generator/blob/main/docs/README.md) | Signal-chain modules, retained waveforms, Watterson channel design and validation methods. |
+
+Some design documents also contain proposed extensions. Follow their status and
+scope notes when distinguishing the current implementation from future work.
+
 ## 2G ALE algorithms
 
 The [2G ALE reading guide](https://github.com/kg7hf/modem-core/blob/main/modem/m141/README.md)
