@@ -171,8 +171,8 @@ A byte search alone does not clear a WAV, compressed archive or modulated signal
 The concise `tools/publishing/test_data/content-reviews.json` records bind the
 known recipes/member reviews to their exact hashes. Run the checker on staged
 source and archives with that file; do not include Python cache files in a source
-export. The six retained archives contain 19 incidental identifier-shaped
-sequences inside DEFLATE data. The narrow gzip-tar inspection checks their real
+export. Compressed data can contain incidental identifier-shaped byte sequences.
+The narrow gzip-tar inspection checks the archives' real
 headers, names and members instead of treating compressed coincidences as station
 text. Each opaque member still needs its own review, and real uncompressed
 literal matches remain rejected.

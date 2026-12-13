@@ -1,9 +1,34 @@
-# Public modem campaigns
+# Modem workspace
 
 Copyright (C) 2026 Paul R. Decker. This package is licensed under GPL version 3 or
 later; see [COPYING](COPYING). The waveform-generator dependency retains its own
 GPL version 3 notices. No personal runner, credentials, radio or board is needed
 for the offline tests below.
+
+This workspace brings together the public 2G ALE and MIL-STD-188-110A/B
+serial-tone projects. Use modem-terminal for the operator interface, modem-firmware
+for an embedded station, or the libraries and offline tools directly.
+
+## Projects and starting points
+
+| Project | Purpose | Start here |
+|---|---|---|
+| [modem-core](https://github.com/kg7hf/modem-core) | Shared modem algorithms and protocol tools | [Contributor guide](https://github.com/kg7hf/modem-core/blob/main/CONTRIBUTING.md) |
+| [modem-terminal](https://github.com/kg7hf/modem-terminal) | 2G ALE desktop UI for a local station or an embedded modem | [Build and test](https://github.com/kg7hf/modem-terminal/blob/main/docs/build-and-test.md) |
+| [modem-firmware](https://github.com/kg7hf/modem-firmware) | Embedded 2G ALE station firmware | [Dependencies, builds and host tests](https://github.com/kg7hf/modem-firmware/blob/main/docs/public/build-and-test.md) |
+| [radio-control](https://github.com/kg7hf/radio-control) | Shared radio-control drivers | [Build and install](https://github.com/kg7hf/radio-control/blob/main/README.md) |
+| [os-frameworks](https://github.com/kg7hf/os-frameworks) | Embedded C++ task and messaging framework | [Build and test](https://github.com/kg7hf/os-frameworks/blob/main/docs/public-build.md) |
+| [waveform-generator](https://github.com/kg7hf/waveform-generator) | Waveform generation, channel simulation and receiver tools | [Project guide](https://github.com/kg7hf/waveform-generator/blob/main/README.md) |
+| [modem-workspace](https://github.com/kg7hf/modem-workspace) | Offline campaigns, scoring and test-data installation | Build and run below |
+
+The [release source guide](docs/testing/release-sources.md) pins a compatible
+source set and links each project's manual test instructions. Use those revisions
+when reproducing the release checks. Large WAV and binary inputs are separate
+[downloadable test packages](docs/testing/public-fixture-packages.md); the installer
+verifies their hashes and also accepts local archives. Generated smoke tests do
+not require those downloads.
+
+## What this repository contains
 
 This package provides the existing serial-tone M110 campaign runners, scorers,
 receiver helper tests and 2G ALE command-line benches. The modem algorithms come
@@ -111,9 +136,9 @@ this implementation, not an independent certification.
 The [fixture package guide](docs/testing/public-fixture-packages.md) lists the
 exact packages, their intended consumers and local-archive commands. The included
 installer and content checker use Python standard-library modules; NumPy is only
-needed for optional Image A regeneration. The catalogue distinguishes existing
-public assets from prepared, unpublished assets. A missing unpublished package
-must be supplied locally; the installer does not pretend its future URL exists.
+needed for optional Image A regeneration. The retained packages are published
+and listed in the catalogue. Missing inputs or a hash mismatch are errors; the
+installer does not silently substitute another recording.
 
 ```text
 python -B tools/publishing/test_data/manage.py --package first-path-v1 --output inputs/article
@@ -152,9 +177,11 @@ private. The generic replay parser/fake-host tests remain useful offline tests;
 real `run_replay.py` use requires a compatible separately supplied terminal
 consumer. Its historical spec is not a claim that terminal is part of this package.
 
-The complete public terminal/firmware and hardware-procedure test distribution is
-a separate release step. This package closes the released offline campaign source
-and scoring dependencies; it does not claim those remaining consumers are ready.
+Desktop UI and plugin tests live in [modem-terminal](https://github.com/kg7hf/modem-terminal).
+Embedded station host tests and board build procedures live in
+[modem-firmware](https://github.com/kg7hf/modem-firmware). Follow their linked guides
+above. Physical board and radio checks require the documented hardware; they are
+separate from this repository's offline campaigns.
 
 ## Replay the retained one-hour inputs
 
