@@ -28,6 +28,14 @@ when reproducing the release checks. Large WAV and binary inputs are separate
 verifies their hashes and also accepts local archives. Generated smoke tests do
 not require those downloads.
 
+## Learn how the system works
+
+The [explainer index](docs/explainers/README.md) is the unified starting point
+for the station, 2G ALE and M110 algorithms, radio drivers, embedded framework,
+waveform tools and test system. Start with
+[one ALE screen, two station locations](docs/explainers/shared-ale-station.md)
+for the command, state and event paths shared by local and embedded operation.
+
 ## What this repository contains
 
 This package provides the existing serial-tone M110 campaign runners, scorers,
