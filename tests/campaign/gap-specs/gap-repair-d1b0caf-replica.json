@@ -1,0 +1,283 @@
+{
+  "schema": "campaign.gap-repair.spec/1",
+  "name": "gap-repair-d1b0caf-replica",
+  "description": "the d1b0caf recipe on the item-77 renders (600L 7 dB at 2.5/6/10 s, 600S at 2.5/4.5 s), four seed shapes, turbo_payload OFF and ON",
+  "validation": "engineering; reproduced the earlier hand-run table field by field (40 of 40 searches), 2026-10-16; record-only, no gate",
+  "inputs_note": "Stored inputs under $CAMPAIGN_INPUTS, pinned by sha256: pathsim renders made by the lane's chain (tx -> -12 dB 8 kHz resample -> pathsim --seed -> 48 kHz) before this spec; their recipe is recorded in the lab notes, not yet replayable by tests/campaign/run_offline.py; a seeded-recipe version follows once the Linux render identity is explained.",
+  "core": "modem-core-full with SerialBurstDecodeOptions::turbo_payload (core PR #40); the proof record is on 5468296",
+  "driver": "$GAPREPLAY",
+  "inputs_dir": "$CAMPAIGN_INPUTS",
+  "payload": {
+    "path": "pathsim-i24/600s-payload.bin",
+    "sha256": "46b0171b50ed37c5d6e17c8b7e8b42b1290f9b7ae184c4bcb084e30b88502346"
+  },
+  "payload_bytes": 512,
+  "modes": [
+    0,
+    1
+  ],
+  "uncut": true,
+  "timeout_seconds": 900,
+  "reference": {
+    "tool": "m110_app_decode",
+    "args": [
+      "--engine",
+      "siso",
+      "--cw-cancel",
+      "--timing-track",
+      "--turbo-cir-smoothing",
+      "0.5",
+      "--turbo-cir-adaptive",
+      "8",
+      "--turbo-cir-noise-aware"
+    ]
+  },
+  "gates_mode": "record",
+  "cases": [
+    {
+      "id": "L120000x192-3100",
+      "wav": "gap-experiment/render-600L-60077-48k.wav",
+      "wav_sha256": "ce353fbc7d06ac89c4f0719342e84902afb034f52e92a456ab03fa7669980735",
+      "cut": 120000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "L120000x192-3720",
+      "wav": "gap-experiment/render-600L-60077-48k.wav",
+      "wav_sha256": "ce353fbc7d06ac89c4f0719342e84902afb034f52e92a456ab03fa7669980735",
+      "cut": 120000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3720
+      ]
+    },
+    {
+      "id": "L120000x192-3100-6300",
+      "wav": "gap-experiment/render-600L-60077-48k.wav",
+      "wav_sha256": "ce353fbc7d06ac89c4f0719342e84902afb034f52e92a456ab03fa7669980735",
+      "cut": 120000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100,
+        6300
+      ]
+    },
+    {
+      "id": "L120000x192-2480",
+      "wav": "gap-experiment/render-600L-60077-48k.wav",
+      "wav_sha256": "ce353fbc7d06ac89c4f0719342e84902afb034f52e92a456ab03fa7669980735",
+      "cut": 120000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        2480
+      ]
+    },
+    {
+      "id": "L288000x192-3100",
+      "wav": "gap-experiment/render-600L-60077-48k.wav",
+      "wav_sha256": "ce353fbc7d06ac89c4f0719342e84902afb034f52e92a456ab03fa7669980735",
+      "cut": 288000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "L288000x192-3720",
+      "wav": "gap-experiment/render-600L-60077-48k.wav",
+      "wav_sha256": "ce353fbc7d06ac89c4f0719342e84902afb034f52e92a456ab03fa7669980735",
+      "cut": 288000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3720
+      ]
+    },
+    {
+      "id": "L288000x192-3100-6300",
+      "wav": "gap-experiment/render-600L-60077-48k.wav",
+      "wav_sha256": "ce353fbc7d06ac89c4f0719342e84902afb034f52e92a456ab03fa7669980735",
+      "cut": 288000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100,
+        6300
+      ]
+    },
+    {
+      "id": "L288000x192-2480",
+      "wav": "gap-experiment/render-600L-60077-48k.wav",
+      "wav_sha256": "ce353fbc7d06ac89c4f0719342e84902afb034f52e92a456ab03fa7669980735",
+      "cut": 288000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        2480
+      ]
+    },
+    {
+      "id": "L480000x192-3100",
+      "wav": "gap-experiment/render-600L-60077-48k.wav",
+      "wav_sha256": "ce353fbc7d06ac89c4f0719342e84902afb034f52e92a456ab03fa7669980735",
+      "cut": 480000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "L480000x192-3720",
+      "wav": "gap-experiment/render-600L-60077-48k.wav",
+      "wav_sha256": "ce353fbc7d06ac89c4f0719342e84902afb034f52e92a456ab03fa7669980735",
+      "cut": 480000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3720
+      ]
+    },
+    {
+      "id": "L480000x192-3100-6300",
+      "wav": "gap-experiment/render-600L-60077-48k.wav",
+      "wav_sha256": "ce353fbc7d06ac89c4f0719342e84902afb034f52e92a456ab03fa7669980735",
+      "cut": 480000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100,
+        6300
+      ]
+    },
+    {
+      "id": "L480000x192-2480",
+      "wav": "gap-experiment/render-600L-60077-48k.wav",
+      "wav_sha256": "ce353fbc7d06ac89c4f0719342e84902afb034f52e92a456ab03fa7669980735",
+      "cut": 480000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        2480
+      ]
+    },
+    {
+      "id": "S120000x192-3100",
+      "wav": "pathsim-i24/render-600S-60077-48k.wav",
+      "wav_sha256": "1a29bbd8ff5eeacd504804e705ec7bcb17228cd9da30d6166e520925d5f9349b",
+      "cut": 120000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S120000x192-3720",
+      "wav": "pathsim-i24/render-600S-60077-48k.wav",
+      "wav_sha256": "1a29bbd8ff5eeacd504804e705ec7bcb17228cd9da30d6166e520925d5f9349b",
+      "cut": 120000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3720
+      ]
+    },
+    {
+      "id": "S120000x192-3100-6300",
+      "wav": "pathsim-i24/render-600S-60077-48k.wav",
+      "wav_sha256": "1a29bbd8ff5eeacd504804e705ec7bcb17228cd9da30d6166e520925d5f9349b",
+      "cut": 120000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100,
+        6300
+      ]
+    },
+    {
+      "id": "S120000x192-2480",
+      "wav": "pathsim-i24/render-600S-60077-48k.wav",
+      "wav_sha256": "1a29bbd8ff5eeacd504804e705ec7bcb17228cd9da30d6166e520925d5f9349b",
+      "cut": 120000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        2480
+      ]
+    },
+    {
+      "id": "S216000x192-3100",
+      "wav": "pathsim-i24/render-600S-60077-48k.wav",
+      "wav_sha256": "1a29bbd8ff5eeacd504804e705ec7bcb17228cd9da30d6166e520925d5f9349b",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S216000x192-3720",
+      "wav": "pathsim-i24/render-600S-60077-48k.wav",
+      "wav_sha256": "1a29bbd8ff5eeacd504804e705ec7bcb17228cd9da30d6166e520925d5f9349b",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3720
+      ]
+    },
+    {
+      "id": "S216000x192-3100-6300",
+      "wav": "pathsim-i24/render-600S-60077-48k.wav",
+      "wav_sha256": "1a29bbd8ff5eeacd504804e705ec7bcb17228cd9da30d6166e520925d5f9349b",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100,
+        6300
+      ]
+    },
+    {
+      "id": "S216000x192-2480",
+      "wav": "pathsim-i24/render-600S-60077-48k.wav",
+      "wav_sha256": "1a29bbd8ff5eeacd504804e705ec7bcb17228cd9da30d6166e520925d5f9349b",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        2480
+      ]
+    }
+  ]
+}

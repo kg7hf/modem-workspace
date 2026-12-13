@@ -1,0 +1,107 @@
+{
+  "schema": "campaign.spec/1",
+  "name": "replay-two-receivers",
+  "tools": {
+    "bin_dir": "$CAMPAIGN_BIN",
+    "chain": "snapshot",
+    "tx": "m110_tx_to_pcm",
+    "resample": "m110_wav_resample",
+    "channel": "pathsim",
+    "expect_sha256": {}
+  },
+  "cells": [
+    {
+      "id": "600L-mod-5dB",
+      "rate": "600",
+      "interleave": "long",
+      "payload": {
+        "kind": "pn11",
+        "bytes": 512
+      },
+      "channel": {
+        "type": "moderate"
+      },
+      "snr_db": 5.0,
+      "snr_offset_db": -0.4,
+      "seeds": {
+        "start": 60000,
+        "count": 4,
+        "extra": [
+          60007,
+          60012
+        ]
+      }
+    },
+    {
+      "id": "300L-mod-1dB",
+      "rate": "300",
+      "interleave": "long",
+      "payload": {
+        "kind": "pn11",
+        "bytes": 256
+      },
+      "channel": {
+        "type": "moderate"
+      },
+      "snr_db": 1.0,
+      "snr_offset_db": -0.4,
+      "seeds": {
+        "start": 60000,
+        "count": 4,
+        "extra": [
+          60007,
+          60012
+        ]
+      }
+    },
+    {
+      "id": "150L-mod-1dB",
+      "rate": "150",
+      "interleave": "long",
+      "payload": {
+        "kind": "pn11",
+        "bytes": 256
+      },
+      "channel": {
+        "type": "moderate"
+      },
+      "snr_db": 1.0,
+      "snr_offset_db": -0.4,
+      "seeds": {
+        "start": 60000,
+        "count": 4,
+        "extra": [
+          60007,
+          60012
+        ]
+      }
+    }
+  ],
+  "gates_mode": "record",
+  "gates": [],
+  "replay": {
+    "host_exe": "$CAMPAIGN_HOST_EXE",
+    "lead_seconds": 6,
+    "after_seconds": 12,
+    "final_done_grace_seconds": 1,
+    "cap_seconds": 60,
+    "base_port": 23000,
+    "conf": {
+      "receive_engine": "turbo"
+    },
+    "columns": [
+      {
+        "name": "single",
+        "conf": {
+          "dual_receiver": "false"
+        }
+      },
+      {
+        "name": "dual",
+        "conf": {
+          "dual_receiver": "true"
+        }
+      }
+    ]
+  }
+}

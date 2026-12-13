@@ -1,0 +1,230 @@
+{
+  "schema": "campaign.spec/1",
+  "name": "equalizer-compare-followup",
+  "tools": {
+    "bin_dir": "$CAMPAIGN_BIN",
+    "chain": "snapshot",
+    "tx": "m110_tx_to_pcm",
+    "resample": "m110_wav_resample",
+    "channel": "pathsim",
+    "decode": "m110_app_decode",
+    "rx_decode": "m110_rx_decode",
+    "expect_sha256": {}
+  },
+  "decoders": [
+    {
+      "name": "adaptive",
+      "tool": "rx_decode",
+      "args": [
+        "--equalizer",
+        "adaptive"
+      ]
+    },
+    {
+      "name": "cir",
+      "tool": "rx_decode",
+      "args": [
+        "--equalizer",
+        "cir"
+      ]
+    },
+    {
+      "name": "adaptive-iteroff",
+      "tool": "rx_decode",
+      "args": [
+        "--equalizer",
+        "adaptive",
+        "--iter-gate",
+        "-1"
+      ]
+    },
+    {
+      "name": "cir-iteroff",
+      "tool": "rx_decode",
+      "args": [
+        "--equalizer",
+        "cir",
+        "--iter-gate",
+        "-1"
+      ]
+    },
+    {
+      "name": "genie-adaptive-iteroff",
+      "tool": "rx_decode",
+      "args": [
+        "--equalizer",
+        "adaptive",
+        "--genie-supervised",
+        "--iter-gate",
+        "-1"
+      ]
+    },
+    {
+      "name": "genie-cir-iteroff",
+      "tool": "rx_decode",
+      "args": [
+        "--equalizer",
+        "cir",
+        "--genie-supervised",
+        "--iter-gate",
+        "-1"
+      ]
+    },
+    {
+      "name": "adaptive-min3",
+      "tool": "rx_decode",
+      "args": [
+        "--equalizer",
+        "adaptive",
+        "--anchor-minimum",
+        "3"
+      ]
+    },
+    {
+      "name": "adaptive-min3-iteroff",
+      "tool": "rx_decode",
+      "args": [
+        "--equalizer",
+        "adaptive",
+        "--anchor-minimum",
+        "3",
+        "--iter-gate",
+        "-1"
+      ]
+    },
+    {
+      "name": "genie-adaptive-min3",
+      "tool": "rx_decode",
+      "args": [
+        "--equalizer",
+        "adaptive",
+        "--genie-supervised",
+        "--anchor-minimum",
+        "3"
+      ]
+    }
+  ],
+  "maximum_payload_octets": 4096,
+  "cells": [
+    {
+      "id": "2400L-80000",
+      "rate": "2400",
+      "interleave": "long",
+      "payload": {
+        "kind": "pn11",
+        "bytes": 512
+      },
+      "channel": {
+        "type": "fading",
+        "delay_ms": 2.0,
+        "spread_hz": 1.0
+      },
+      "snr_db": 18.0,
+      "snr_offset_db": -0.4,
+      "seeds": {
+        "start": 80000,
+        "count": 500
+      }
+    },
+    {
+      "id": "1200L-80000",
+      "rate": "1200",
+      "interleave": "long",
+      "payload": {
+        "kind": "pn11",
+        "bytes": 512
+      },
+      "channel": {
+        "type": "fading",
+        "delay_ms": 2.0,
+        "spread_hz": 1.0
+      },
+      "snr_db": 11.0,
+      "snr_offset_db": -0.4,
+      "seeds": {
+        "start": 80000,
+        "count": 500
+      }
+    },
+    {
+      "id": "600L-80000",
+      "rate": "600",
+      "interleave": "long",
+      "payload": {
+        "kind": "pn11",
+        "bytes": 512
+      },
+      "channel": {
+        "type": "fading",
+        "delay_ms": 2.0,
+        "spread_hz": 1.0
+      },
+      "snr_db": 7.0,
+      "snr_offset_db": -0.4,
+      "seeds": {
+        "start": 80000,
+        "count": 500
+      }
+    },
+    {
+      "id": "300L-80000",
+      "rate": "300",
+      "interleave": "long",
+      "payload": {
+        "kind": "pn11",
+        "bytes": 256
+      },
+      "channel": {
+        "type": "fading",
+        "delay_ms": 5.0,
+        "spread_hz": 5.0
+      },
+      "snr_db": 7.0,
+      "snr_offset_db": -0.4,
+      "seeds": {
+        "start": 80000,
+        "count": 500
+      }
+    },
+    {
+      "id": "150L-80000",
+      "rate": "150",
+      "interleave": "long",
+      "payload": {
+        "kind": "pn11",
+        "bytes": 256
+      },
+      "channel": {
+        "type": "fading",
+        "delay_ms": 5.0,
+        "spread_hz": 5.0
+      },
+      "snr_db": 5.0,
+      "snr_offset_db": -0.4,
+      "seeds": {
+        "start": 80000,
+        "count": 500
+      }
+    },
+    {
+      "id": "75L-80000",
+      "rate": "75",
+      "interleave": "long",
+      "payload": {
+        "kind": "pn11",
+        "bytes": 256
+      },
+      "channel": {
+        "type": "fading",
+        "delay_ms": 5.0,
+        "spread_hz": 5.0
+      },
+      "snr_db": 2.0,
+      "snr_offset_db": -0.4,
+      "seeds": {
+        "start": 80000,
+        "count": 500
+      }
+    }
+  ]
+}

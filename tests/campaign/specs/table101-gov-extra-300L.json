@@ -1,0 +1,64 @@
+{
+  "schema": "campaign.spec/1",
+  "name": "table101-gov-extra-300L",
+  "tools": {
+    "bin_dir": "$CAMPAIGN_BIN",
+    "chain": "pathsim_chain",
+    "tx": "m110_tx_to_pcm",
+    "channel": "pathsim_chain",
+    "decode": "m110_app_decode",
+    "expect_sha256": {}
+  },
+  "decoders": [
+    {
+      "name": "gov",
+      "args": [
+        "--engine",
+        "siso"
+      ]
+    }
+  ],
+  "maximum_payload_octets": 4096,
+  "cells": [
+    {
+      "id": "300L-62000",
+      "rate": "300",
+      "interleave": "long",
+      "payload": {
+        "kind": "pn11",
+        "bytes": 256
+      },
+      "channel": {
+        "type": "fading",
+        "delay_ms": 5.0,
+        "spread_hz": 5.0
+      },
+      "snr_db": 7.0,
+      "snr_offset_db": -0.4,
+      "seeds": {
+        "start": 62000,
+        "count": 1000
+      }
+    },
+    {
+      "id": "300L-63000",
+      "rate": "300",
+      "interleave": "long",
+      "payload": {
+        "kind": "pn11",
+        "bytes": 256
+      },
+      "channel": {
+        "type": "fading",
+        "delay_ms": 5.0,
+        "spread_hz": 5.0
+      },
+      "snr_db": 7.0,
+      "snr_offset_db": -0.4,
+      "seeds": {
+        "start": 63000,
+        "count": 1000
+      }
+    }
+  ]
+}

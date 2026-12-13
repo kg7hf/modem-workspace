@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "campaign.summary/1",
+  "title": "Campaign summary",
+  "description": "Written by run_offline.py as summary.json: the one file CI keeps as an artifact. rollup.py reads it.",
+  "type": "object",
+  "required": ["schema", "name", "spec_sha256", "started_utc", "wall_seconds", "host", "tools", "cells", "gates", "bursts", "exit_code"],
+  "properties": {
+    "schema": {"const": "campaign.summary/1"},
+    "name": {"type": "string"},
+    "spec_sha256": {"type": "string"},
+    "started_utc": {"type": "string"},
+    "wall_seconds": {"type": "number"},
+    "jobs": {"type": "integer"},
+    "shard": {"type": "object", "description": "one slice of a sharded run, {index, count, bursts}; or {shards: N} for a merge (merge_shards.py)", "properties": {"index": {"type": "integer"}, "count": {"type": "integer"}, "bursts": {"type": "integer"}, "shards": {"type": "integer"}}},
+    "host": {"type": "object", "required": ["python", "platform"], "properties": {"python": {"type": "string"}, "python_executable": {"type": "string"}, "platform": {"type": "string"}, "machine": {"type": "string"}, "cpu_count": {"type": ["integer", "null"]}, "campaign_bin": {"type": ["string", "null"]}}},
+    "tools": {"type": "object", "additionalProperties": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string"}}}},
+    "cells": {"type": "array", "items": {"type": "object", "required": ["cell", "decoder", "n", "exact", "wilson_low", "wilson_high", "bit_errors", "missing_bytes", "extra_bytes", "errors"],
+      "properties": {"acquired": {"type": "integer", "description": "bursts whose mode was acquired (mode_ok)"}, "eom": {"type": "integer", "description": "bursts with the EOM found"},
+        "conditional_bit_errors": {"type": "integer"}, "conditional_bits": {"type": "integer", "description": "bit errors and compared bits of the acquired bursts only (the governed definition)"},
+        "ber": {"type": ["number", "null"], "description": "conditional BER"}, "upper95_ber": {"type": ["number", "null"], "description": "Poisson upper 95 % bound on the conditional BER (0 errors: 3/bits)"},
+        "target_ber": {"type": "number"}, "verdict": {"enum": ["PASS", "PASS (unresolved)", "FAIL", "NO DATA"], "description": "present for cells with a target_ber"}}}},
+    "gates": {"type": "object", "required": ["mode", "results", "failed", "passed"]},
+    "bursts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["cell", "seed", "decoder", "exact", "bit_errors", "missing_bytes"],
+        "properties": {
+          "cell": {"type": "string"}, "seed": {"type": "integer"}, "decoder": {"type": "string"},
+          "exact": {"type": "boolean", "description": "the decoder's own exact_payload flag, as in every earlier campaign"},
+          "exact_bytes": {"type": "boolean", "description": "decoded bytes equal the payload (cross-check of the flag)"},
+          "bytes": {"type": "integer"}, "bit_errors": {"type": "integer"}, "compared_bits": {"type": "integer"}, "missing_bytes": {"type": "integer"}, "extra_bytes": {"type": "integer"},
+          "eom": {"type": "boolean"}, "bursts": {"type": "integer"}, "mode_ok": {"type": "boolean"}, "exit": {"type": "integer"},
+          "render_sha256": {"type": "string"}, "clean_sha256": {"type": "string", "description": "sha256 of the clean 48 kHz transmitter file of the cell: the same clean file with a different render means the channel chain moved, a different clean file means the transmitter changed"}, "snr_commanded": {"type": "number"}, "seconds_render": {"type": "number"}, "seconds_decode": {"type": "number"},
+          "error": {"type": "string", "description": "present when the render or the decode could not run (infrastructure error)"}
+        }
+      }
+    },
+    "infrastructure_errors": {"type": "integer"},
+    "exit_code": {"enum": [0, 1, 2]}
+  }
+}

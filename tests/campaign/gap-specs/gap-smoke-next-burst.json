@@ -1,0 +1,108 @@
+{
+  "schema": "campaign.file-smoke.spec/1",
+  "name": "gap-smoke-next-burst",
+  "inputs_note": "Stored inputs under $CAMPAIGN_INPUTS, pinned by sha256: pathsim renders made by the lane's chain before this spec; their recipe is in the lab notes, not yet replayable by tests/campaign/run_offline.py.",
+  "inputs_dir": "$CAMPAIGN_INPUTS",
+  "gates_mode": "record",
+  "description": "Two bursts in one capture: S60013 (cut inside it by the mock capture, so its live receiver does not relock and a repair is needed), noise from its own tail, then S60001 (clean, decodes exactly on its own). Gaps from A's end to B's preamble: 1,10,90 s. Scored per message (DCD to NO DCD) against each message's own reference. Built by tests/campaign/make_next_burst_cards.py (seed 1).",
+  "validation": "engineering; scenario of the core#42 review (a repair that finishes after the next burst began)",
+  "builds": [
+    {
+      "id": "main-da55134",
+      "host_exe": "$TERMINAL_BUILD_MAIN/app/modem_terminal_host.exe"
+    },
+    {
+      "id": "gap-turbo-78e1f3a",
+      "host_exe": "$TERMINAL_BUILD_TURBO/app/modem_terminal_host.exe"
+    }
+  ],
+  "cases": [
+    {
+      "id": "next-S60013-S60001-gap1s",
+      "wav": "gap-next-burst/next-S60013-S60001-gap1s.wav",
+      "wav_sha256": "cf0b700c7c3c636585aa9d391a6bae12cd4ddd0d8ee1e16cfdaa6f58ac21e473",
+      "rate": "600S",
+      "seconds": 17.77,
+      "cut_at": 215040,
+      "cut_frames": 3100,
+      "report_frames": 192,
+      "gap_seconds": 1.0,
+      "messages": [
+        {
+          "id": "A",
+          "card": "S60013",
+          "payload": {
+            "path": "pathsim-i24/600s-payload.bin",
+            "sha256": "46b0171b50ed37c5d6e17c8b7e8b42b1290f9b7ae184c4bcb084e30b88502346"
+          }
+        },
+        {
+          "id": "B",
+          "card": "S60001",
+          "payload": {
+            "path": "pathsim-i24/600s-payload.bin",
+            "sha256": "46b0171b50ed37c5d6e17c8b7e8b42b1290f9b7ae184c4bcb084e30b88502346"
+          }
+        }
+      ]
+    },
+    {
+      "id": "next-S60013-S60001-gap10s",
+      "wav": "gap-next-burst/next-S60013-S60001-gap10s.wav",
+      "wav_sha256": "cae9e3a235d4b7625052372286f3d34d36f5eae5e51bcf99bdf565e0adadb20d",
+      "rate": "600S",
+      "seconds": 26.77,
+      "cut_at": 215040,
+      "cut_frames": 3100,
+      "report_frames": 192,
+      "gap_seconds": 10.0,
+      "messages": [
+        {
+          "id": "A",
+          "card": "S60013",
+          "payload": {
+            "path": "pathsim-i24/600s-payload.bin",
+            "sha256": "46b0171b50ed37c5d6e17c8b7e8b42b1290f9b7ae184c4bcb084e30b88502346"
+          }
+        },
+        {
+          "id": "B",
+          "card": "S60001",
+          "payload": {
+            "path": "pathsim-i24/600s-payload.bin",
+            "sha256": "46b0171b50ed37c5d6e17c8b7e8b42b1290f9b7ae184c4bcb084e30b88502346"
+          }
+        }
+      ]
+    },
+    {
+      "id": "next-S60013-S60001-gap90s",
+      "wav": "gap-next-burst/next-S60013-S60001-gap90s.wav",
+      "wav_sha256": "b6416c31903c509d9ce27ae7d964e75ffaae0d46baa1ad2f5a0e41b14f3e4247",
+      "rate": "600S",
+      "seconds": 106.77,
+      "cut_at": 215040,
+      "cut_frames": 3100,
+      "report_frames": 192,
+      "gap_seconds": 90.0,
+      "messages": [
+        {
+          "id": "A",
+          "card": "S60013",
+          "payload": {
+            "path": "pathsim-i24/600s-payload.bin",
+            "sha256": "46b0171b50ed37c5d6e17c8b7e8b42b1290f9b7ae184c4bcb084e30b88502346"
+          }
+        },
+        {
+          "id": "B",
+          "card": "S60001",
+          "payload": {
+            "path": "pathsim-i24/600s-payload.bin",
+            "sha256": "46b0171b50ed37c5d6e17c8b7e8b42b1290f9b7ae184c4bcb084e30b88502346"
+          }
+        }
+      ]
+    }
+  ]
+}

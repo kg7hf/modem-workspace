@@ -1,0 +1,278 @@
+{
+  "schema": "campaign.gap-repair.spec/1",
+  "name": "gap-repair-s20",
+  "description": "20 600S renders (battery set seeds 60000-60019), 3100 frames removed at 4.5 s (frame 216000), declared 3100, seeds {192,3100}; search with turbo_payload OFF and ON, uncut ceilings per engine",
+  "validation": "engineering run on the Windows dev PC, 2026-10-16 (core 5468296); record-only, no gate",
+  "inputs_note": "Stored inputs under $CAMPAIGN_INPUTS, pinned by sha256: pathsim renders made by the lane's chain (tx -> -12 dB 8 kHz resample -> pathsim --seed -> 48 kHz) before this spec; their recipe is recorded in the lab notes, not yet replayable by tests/campaign/run_offline.py; a seeded-recipe version follows once the Linux render identity is explained.",
+  "core": "modem-core-full with SerialBurstDecodeOptions::turbo_payload (core PR #40); the proof record is on 5468296",
+  "driver": "$GAPREPLAY",
+  "inputs_dir": "$CAMPAIGN_INPUTS",
+  "payload": {
+    "path": "pathsim-i24/600s-payload.bin",
+    "sha256": "46b0171b50ed37c5d6e17c8b7e8b42b1290f9b7ae184c4bcb084e30b88502346"
+  },
+  "payload_bytes": 512,
+  "modes": [
+    0,
+    1
+  ],
+  "uncut": true,
+  "timeout_seconds": 900,
+  "reference": {
+    "tool": "m110_app_decode",
+    "args": [
+      "--engine",
+      "siso",
+      "--cw-cancel",
+      "--timing-track",
+      "--turbo-cir-smoothing",
+      "0.5",
+      "--turbo-cir-adaptive",
+      "8",
+      "--turbo-cir-noise-aware"
+    ]
+  },
+  "gates_mode": "record",
+  "cases": [
+    {
+      "id": "S60000",
+      "wav": "pathsim-i24/render-600S-60000-48k.wav",
+      "wav_sha256": "7b71053f1006891efade86a5a52925311f2395ac77957ea47c2a317b43518ce9",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60001",
+      "wav": "pathsim-i24/render-600S-60001-48k.wav",
+      "wav_sha256": "24e0232d32fa1c595732605eb34e928790a8b937c1991ac50c54fc57f513a2c5",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60002",
+      "wav": "pathsim-i24/render-600S-60002-48k.wav",
+      "wav_sha256": "e5b2792a30e13ddbf7ccbd010d272e2dca023fdeefe9dd263736d10c4c8eac70",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60003",
+      "wav": "pathsim-i24/render-600S-60003-48k.wav",
+      "wav_sha256": "f41b602d52bebe756c6b85d9cc2e25a7e3dce18b115bf1d956b2413dee3f89f5",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60004",
+      "wav": "pathsim-i24/render-600S-60004-48k.wav",
+      "wav_sha256": "0ea020e3fa9d6ff7a802ebe9b7c8b0f326af7952cc64c8f23b2734afe39905de",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60005",
+      "wav": "pathsim-i24/render-600S-60005-48k.wav",
+      "wav_sha256": "87d1e99a136286e570f5958f7ba8fc880cdfb114b0746cfd4a5339343f7da685",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60006",
+      "wav": "pathsim-i24/render-600S-60006-48k.wav",
+      "wav_sha256": "a71bb670090526abc17fb1f96a1cf831d99f916cd7e9bd3ada799ac1ffc05a8c",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60007",
+      "wav": "pathsim-i24/render-600S-60007-48k.wav",
+      "wav_sha256": "512e1551fd12fdcb7bb31d97fbe6ce396347a079e9eec51f99ee412b23ccde37",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60008",
+      "wav": "pathsim-i24/render-600S-60008-48k.wav",
+      "wav_sha256": "d0baec4263ad433d4585c3bb595ed44bec477abbf84435048ea82668e0dd8398",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60009",
+      "wav": "pathsim-i24/render-600S-60009-48k.wav",
+      "wav_sha256": "f5a98047b001531541075a01911796ab3835d89f5aac71b020ba2edd9285008b",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60010",
+      "wav": "pathsim-i24/render-600S-60010-48k.wav",
+      "wav_sha256": "d0d72ee1a5c189485767c645d4ff47853bfcd4b73a2767c0354cab9e1c7b5c90",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60011",
+      "wav": "pathsim-i24/render-600S-60011-48k.wav",
+      "wav_sha256": "28121efa5911f3282202b8b0f83da6e916a6a3309f32383883c4a9c1f56426a3",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60012",
+      "wav": "pathsim-i24/render-600S-60012-48k.wav",
+      "wav_sha256": "b8cc3c9bac451895f00cd55d1acd698a79a4c40597ba2de105d658571402f6ad",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60013",
+      "wav": "pathsim-i24/render-600S-60013-48k.wav",
+      "wav_sha256": "298ee48c0a3975a177d5238540acbf1141e33784d8cbeca4ee6437522d802ba7",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60014",
+      "wav": "pathsim-i24/render-600S-60014-48k.wav",
+      "wav_sha256": "1a323289b804069ec5c61ab9b18395a56a3a448e2e9a34e79e5ae2fa86cebd0f",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60015",
+      "wav": "pathsim-i24/render-600S-60015-48k.wav",
+      "wav_sha256": "aee64b9b6767c76a8cb6830d18932b2a447221a85508d09f97194c0bc4620d3f",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60016",
+      "wav": "pathsim-i24/render-600S-60016-48k.wav",
+      "wav_sha256": "777635056273ca25ec2b570a1d88a15896828ac45f244d40b7a2dec6553cc136",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60017",
+      "wav": "pathsim-i24/render-600S-60017-48k.wav",
+      "wav_sha256": "eb179544c7617d6cfdc9809c744241da301cac0dee88cdd8b9d30cc475c8b187",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60018",
+      "wav": "pathsim-i24/render-600S-60018-48k.wav",
+      "wav_sha256": "5088f23ee48ad4bb6ed3fd56d8c33ab80402c483a69f30eedb45bda39fed3942",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    },
+    {
+      "id": "S60019",
+      "wav": "pathsim-i24/render-600S-60019-48k.wav",
+      "wav_sha256": "619432fdcb440788fc43617aadccb4042b8436c192a0748799b731b8cb6c7fb7",
+      "cut": 216000,
+      "removed": 3100,
+      "declared": 3100,
+      "seeds": [
+        192,
+        3100
+      ]
+    }
+  ]
+}

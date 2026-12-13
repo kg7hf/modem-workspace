@@ -1,0 +1,97 @@
+{
+  "schema": "campaign.spec/1",
+  "name": "conformance-rx-4800",
+  "tools": {
+    "bin_dir": "$CAMPAIGN_BIN",
+    "chain": "pathsim_chain",
+    "tx": "m110_tx_to_pcm",
+    "channel": "pathsim_chain",
+    "decode": "m110_app_decode",
+    "rx_decode": "m110_rx_decode",
+    "expect_sha256": {}
+  },
+  "decoders": [
+    {
+      "name": "rx_cir",
+      "tool": "rx_decode",
+      "args": [
+        "--equalizer",
+        "cir"
+      ]
+    },
+    {
+      "name": "rx_enh",
+      "tool": "rx_decode",
+      "args": [
+        "--equalizer",
+        "cir",
+        "--reanchor",
+        "--geometry-race",
+        "--mlse"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "id": "4800A-54000",
+      "rate": "4800",
+      "interleave": "zero",
+      "payload": {
+        "kind": "ramp",
+        "bytes": 512
+      },
+      "channel": {
+        "type": "awgn"
+      },
+      "snr_db": 17.0,
+      "snr_offset_db": -0.4,
+      "seeds": {
+        "start": 54000,
+        "count": 40
+      },
+      "target_ber": 0.001
+    },
+    {
+      "id": "4800F-55000",
+      "rate": "4800",
+      "interleave": "zero",
+      "payload": {
+        "kind": "ramp",
+        "bytes": 512
+      },
+      "channel": {
+        "type": "fading",
+        "delay_ms": 2.0,
+        "spread_hz": 0.5
+      },
+      "snr_db": 27.0,
+      "snr_offset_db": -0.4,
+      "seeds": {
+        "start": 55000,
+        "count": 40
+      },
+      "target_ber": 0.001
+    },
+    {
+      "id": "4800F29-55000",
+      "rate": "4800",
+      "interleave": "zero",
+      "payload": {
+        "kind": "ramp",
+        "bytes": 512
+      },
+      "channel": {
+        "type": "fading",
+        "delay_ms": 2.0,
+        "spread_hz": 0.5
+      },
+      "snr_db": 29.0,
+      "snr_offset_db": -0.4,
+      "seeds": {
+        "start": 55000,
+        "count": 40
+      },
+      "target_ber": 0.001
+    }
+  ]
+}

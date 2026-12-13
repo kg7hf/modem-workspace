@@ -1,0 +1,63 @@
+{
+  "schema": "campaign.spec/1",
+  "name": "conformance-rx-75",
+  "tools": {
+    "bin_dir": "$CAMPAIGN_BIN",
+    "chain": "pathsim_chain",
+    "tx": "m110_tx_to_pcm",
+    "channel": "pathsim_chain",
+    "decode": "m110_app_decode",
+    "rx_decode": "m110_rx_decode",
+    "expect_sha256": {}
+  },
+  "decoders": [
+    {
+      "name": "rx",
+      "tool": "rx_decode",
+      "args": []
+    }
+  ],
+  "cells": [
+    {
+      "id": "75L-52000",
+      "rate": "75",
+      "interleave": "long",
+      "payload": {
+        "kind": "ramp",
+        "bytes": 256
+      },
+      "channel": {
+        "type": "fading",
+        "delay_ms": 5.0,
+        "spread_hz": 5.0
+      },
+      "snr_db": 2.0,
+      "snr_offset_db": -0.4,
+      "seeds": {
+        "start": 52000,
+        "count": 40
+      },
+      "target_ber": 1e-05
+    },
+    {
+      "id": "75S-53000",
+      "rate": "75",
+      "interleave": "short",
+      "payload": {
+        "kind": "ramp",
+        "bytes": 256
+      },
+      "channel": {
+        "type": "fading",
+        "delay_ms": 5.0,
+        "spread_hz": 5.0
+      },
+      "snr_db": 4.0,
+      "snr_offset_db": -0.4,
+      "seeds": {
+        "start": 53000,
+        "count": 40
+      }
+    }
+  ]
+}

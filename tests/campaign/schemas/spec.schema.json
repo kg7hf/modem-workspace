@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "campaign.spec/1",
+  "title": "Campaign spec",
+  "description": "What run_offline.py / run_replay.py run. lib/spec.py enforces this shape (stdlib only); this file documents it for other tools.",
+  "type": "object",
+  "required": ["schema", "name", "tools", "decoders", "cells"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "campaign.spec/1"},
+    "name": {"type": "string", "minLength": 1},
+    "waveform": {"enum": ["m110a", "m110b", "m110d"], "default": "m110a", "description": "the waveform family: 110A serial tone, 110B Appendix C, or 110D Appendix D (3 kHz)"},
+    "tools": {
+      "type": "object",
+      "required": ["bin_dir", "tx", "decode"],
+      "properties": {
+        "bin_dir": {"type": "string", "description": "directory with the binaries; $NAME / ${NAME} from the environment, normally $CAMPAIGN_BIN"},
+        "chain": {"enum": ["snapshot", "pathsim_chain"], "default": "snapshot"},
+        "tx": {"type": "string"},
+        "resample": {"type": "string", "description": "required for chain snapshot"},
+        "channel": {"type": "string", "description": "pathsim (chain snapshot) or pathsim_chain"},
+        "decode": {"type": "string"},
+        "rx_decode": {"type": "string", "description": "the whole-block reference decoder (m110_rx_decode), for decoders with \"tool\": \"rx_decode\""},
+        "signal_lab": {"type": "string", "description": "signal_lab_render (waveform-generator-full), required when a cell has interference"},
+        "expect_sha256": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "description": "role -> sha256; a mismatch is an infrastructure error (exit 2)"}
+      },
+      "additionalProperties": false
+    },
+    "decoders": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "object", "required": ["name", "args"], "properties": {"name": {"type": "string"}, "args": {"type": "array", "items": {"type": "string"}}, "tool": {"enum": ["decode", "rx_decode"], "default": "decode", "description": "which tool decodes: the app decoder (gets --maximum-payload-octets) or the whole-block reference decoder (gets no payload cap)"}}, "additionalProperties": false}
+    },
+    "cells": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "rate", "interleave", "payload", "channel", "snr_db", "seeds"],
+        "properties": {
+          "id": {"type": "string"},
+          "rate": {"enum": ["75", "150", "300", "600", "1200", "2400", "4800", "3200", "6400", "8000", "9600", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"], "description": "the waveform's rate: 75-4800 for m110a, 3200-9600 for m110b, the WID 0-13 for m110d"},
+          "interleave": {"enum": ["short", "long", "ultra-short", "zero", "medium", "US", "VS", "S", "M", "L", "VL"], "description": "short|long|ultra-short|zero for m110a; US|VS|S|M|L|VL for m110b; ultra-short|short|medium|long for m110d"},
+          "payload": {"type": "object", "required": ["kind", "bytes"], "properties": {"kind": {"enum": ["pn11", "ramp", "xorshift"]}, "bytes": {"type": "integer", "minimum": 1}, "seed": {"type": "integer"}}},
+          "channel": {
+            "oneOf": [
+              {"type": "object", "required": ["type"], "properties": {"type": {"enum": ["moderate", "awgn"]}}, "additionalProperties": false},
+              {"type": "object", "required": ["type", "delay_ms", "spread_hz"], "properties": {"type": {"const": "fading"}, "delay_ms": {"type": "number"}, "spread_hz": {"type": "number"}}, "additionalProperties": false}
+            ],
+            "description": "moderate = fading 1 ms / 0.5 Hz (pathsim --spread 0.5 --delay2 1.0 --spread2 0.5); Table 10.1 rows are fading with their own delay and spread"
+          },
+          "snr_db": {"type": "number", "description": "the delivered target (Table SNR plus the cell's delta)"},
+          "snr_offset_db": {"type": "number", "default": -0.4, "description": "commanded pathsim SNR = snr_db + snr_offset_db"},
+          "target_ber": {"type": "number", "exclusiveMinimum": 0, "description": "Table 10.1 target BER of this cell; the summary then carries the Table verdict (PASS, PASS (unresolved), FAIL) from the pooled conditional BER and its Poisson upper 95 % bound"},
+          "decoders": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}, "description": "names of the spec's decoders that decode this cell; default every decoder"},
+          "clock_ppm": {"const": 0, "default": 0, "description": "version 1 has no clock resampler"},
+          "interference": {"type": "object", "required": ["type", "level_db"], "description": "one CW interferer added by a signal_lab_render pass after pathsim_chain (chain pathsim_chain only), or type none: the same pass with no carrier (the control); js_db is the carrier's power over the wanted signal's channelled power, level_db the wanted signal's gain in the pass",
+                           "properties": {"type": {"enum": ["cw", "none"]}, "variant": {"enum": ["steady", "faded", "swept"]}, "js_db": {"type": "number", "minimum": -60, "maximum": 60},
+                                          "level_db": {"type": "number", "minimum": -60, "maximum": 0},
+                                          "frequency_hz": {"type": "number", "description": "steady and faded"}, "spread_hz": {"type": "number", "minimum": 0.1, "maximum": 10, "description": "faded"},
+                                          "sweep": {"type": "object", "required": ["low_hz", "high_hz", "slope_hz_per_second"], "description": "swept: a triangular sweep"}}, "additionalProperties": false},
+          "seeds": {"type": "object", "required": ["start", "count"], "properties": {"start": {"type": "integer"}, "count": {"type": "integer", "minimum": 0}, "extra": {"type": "array", "items": {"type": "integer"}}}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "maximum_payload_octets": {"type": "integer", "minimum": 1, "description": "the decoder's --maximum-payload-octets for every burst; default is each cell's payload length. The governed Table specs use 4096, the decoder's own default"},
+    "gates_mode": {"enum": ["record", "enforce"], "default": "record"},
+    "gates": {"type": "array", "items": {"type": "object", "required": ["cell", "min_exact"], "properties": {"cell": {"type": "string"}, "decoder": {"type": "string"}, "min_exact": {"type": "integer"}}, "additionalProperties": false}}
+  }
+}

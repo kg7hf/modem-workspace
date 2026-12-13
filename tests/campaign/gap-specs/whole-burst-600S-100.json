@@ -1,0 +1,537 @@
+{
+  "schema": "campaign.whole-burst.spec/1",
+  "name": "whole-burst-600S-100",
+  "inputs_note": "Stored inputs under $CAMPAIGN_INPUTS, pinned by sha256: pathsim renders made by the lane's chain before this spec; their recipe is in the lab notes, not yet replayable by tests/campaign/run_offline.py.",
+  "inputs_dir": "$CAMPAIGN_INPUTS",
+  "gates_mode": "record",
+  "description": "decode_serial_burst on the same 100 600S battery renders (seeds 60000-60099, Table channel at the Table SNR), turbo_payload OFF and ON, next to the product streaming decoder",
+  "validation": "engineering, 2026-10-16; record-only",
+  "core": "modem-core-full with SerialBurstDecodeOptions::turbo_payload (core#40)",
+  "driver": "$GAPREPLAY",
+  "payload": {
+    "path": "pathsim-i24/600s-payload.bin",
+    "sha256": "46b0171b50ed37c5d6e17c8b7e8b42b1290f9b7ae184c4bcb084e30b88502346"
+  },
+  "payload_bytes": 512,
+  "modes": [
+    0,
+    1
+  ],
+  "timeout_seconds": 900,
+  "reference": {
+    "tool": "m110_app_decode",
+    "args": [
+      "--engine",
+      "siso",
+      "--cw-cancel",
+      "--timing-track",
+      "--turbo-cir-smoothing",
+      "0.5",
+      "--turbo-cir-adaptive",
+      "8",
+      "--turbo-cir-noise-aware"
+    ]
+  },
+  "cases": [
+    {
+      "id": "S60000",
+      "wav": "pathsim-i24/render-600S-60000-48k.wav",
+      "wav_sha256": "7b71053f1006891efade86a5a52925311f2395ac77957ea47c2a317b43518ce9"
+    },
+    {
+      "id": "S60001",
+      "wav": "pathsim-i24/render-600S-60001-48k.wav",
+      "wav_sha256": "24e0232d32fa1c595732605eb34e928790a8b937c1991ac50c54fc57f513a2c5"
+    },
+    {
+      "id": "S60002",
+      "wav": "pathsim-i24/render-600S-60002-48k.wav",
+      "wav_sha256": "e5b2792a30e13ddbf7ccbd010d272e2dca023fdeefe9dd263736d10c4c8eac70"
+    },
+    {
+      "id": "S60003",
+      "wav": "pathsim-i24/render-600S-60003-48k.wav",
+      "wav_sha256": "f41b602d52bebe756c6b85d9cc2e25a7e3dce18b115bf1d956b2413dee3f89f5"
+    },
+    {
+      "id": "S60004",
+      "wav": "pathsim-i24/render-600S-60004-48k.wav",
+      "wav_sha256": "0ea020e3fa9d6ff7a802ebe9b7c8b0f326af7952cc64c8f23b2734afe39905de"
+    },
+    {
+      "id": "S60005",
+      "wav": "pathsim-i24/render-600S-60005-48k.wav",
+      "wav_sha256": "87d1e99a136286e570f5958f7ba8fc880cdfb114b0746cfd4a5339343f7da685"
+    },
+    {
+      "id": "S60006",
+      "wav": "pathsim-i24/render-600S-60006-48k.wav",
+      "wav_sha256": "a71bb670090526abc17fb1f96a1cf831d99f916cd7e9bd3ada799ac1ffc05a8c"
+    },
+    {
+      "id": "S60007",
+      "wav": "pathsim-i24/render-600S-60007-48k.wav",
+      "wav_sha256": "512e1551fd12fdcb7bb31d97fbe6ce396347a079e9eec51f99ee412b23ccde37"
+    },
+    {
+      "id": "S60008",
+      "wav": "pathsim-i24/render-600S-60008-48k.wav",
+      "wav_sha256": "d0baec4263ad433d4585c3bb595ed44bec477abbf84435048ea82668e0dd8398"
+    },
+    {
+      "id": "S60009",
+      "wav": "pathsim-i24/render-600S-60009-48k.wav",
+      "wav_sha256": "f5a98047b001531541075a01911796ab3835d89f5aac71b020ba2edd9285008b"
+    },
+    {
+      "id": "S60010",
+      "wav": "pathsim-i24/render-600S-60010-48k.wav",
+      "wav_sha256": "d0d72ee1a5c189485767c645d4ff47853bfcd4b73a2767c0354cab9e1c7b5c90"
+    },
+    {
+      "id": "S60011",
+      "wav": "pathsim-i24/render-600S-60011-48k.wav",
+      "wav_sha256": "28121efa5911f3282202b8b0f83da6e916a6a3309f32383883c4a9c1f56426a3"
+    },
+    {
+      "id": "S60012",
+      "wav": "pathsim-i24/render-600S-60012-48k.wav",
+      "wav_sha256": "b8cc3c9bac451895f00cd55d1acd698a79a4c40597ba2de105d658571402f6ad"
+    },
+    {
+      "id": "S60013",
+      "wav": "pathsim-i24/render-600S-60013-48k.wav",
+      "wav_sha256": "298ee48c0a3975a177d5238540acbf1141e33784d8cbeca4ee6437522d802ba7"
+    },
+    {
+      "id": "S60014",
+      "wav": "pathsim-i24/render-600S-60014-48k.wav",
+      "wav_sha256": "1a323289b804069ec5c61ab9b18395a56a3a448e2e9a34e79e5ae2fa86cebd0f"
+    },
+    {
+      "id": "S60015",
+      "wav": "pathsim-i24/render-600S-60015-48k.wav",
+      "wav_sha256": "aee64b9b6767c76a8cb6830d18932b2a447221a85508d09f97194c0bc4620d3f"
+    },
+    {
+      "id": "S60016",
+      "wav": "pathsim-i24/render-600S-60016-48k.wav",
+      "wav_sha256": "777635056273ca25ec2b570a1d88a15896828ac45f244d40b7a2dec6553cc136"
+    },
+    {
+      "id": "S60017",
+      "wav": "pathsim-i24/render-600S-60017-48k.wav",
+      "wav_sha256": "eb179544c7617d6cfdc9809c744241da301cac0dee88cdd8b9d30cc475c8b187"
+    },
+    {
+      "id": "S60018",
+      "wav": "pathsim-i24/render-600S-60018-48k.wav",
+      "wav_sha256": "5088f23ee48ad4bb6ed3fd56d8c33ab80402c483a69f30eedb45bda39fed3942"
+    },
+    {
+      "id": "S60019",
+      "wav": "pathsim-i24/render-600S-60019-48k.wav",
+      "wav_sha256": "619432fdcb440788fc43617aadccb4042b8436c192a0748799b731b8cb6c7fb7"
+    },
+    {
+      "id": "S60020",
+      "wav": "pathsim-i24/render-600S-60020-48k.wav",
+      "wav_sha256": "73e0e12480dff01975924078dbfbec818ee0b0794009b06e7eb4f9a2fec77298"
+    },
+    {
+      "id": "S60021",
+      "wav": "pathsim-i24/render-600S-60021-48k.wav",
+      "wav_sha256": "58ff908b2e9b19b5708190b0dd003f2070bd24ac70a82de02168ed6d8ae62e42"
+    },
+    {
+      "id": "S60022",
+      "wav": "pathsim-i24/render-600S-60022-48k.wav",
+      "wav_sha256": "ec7b39e86c3993f1a8a6caea137f4b550beb0ab0ee73782dde4b65945bb13432"
+    },
+    {
+      "id": "S60023",
+      "wav": "pathsim-i24/render-600S-60023-48k.wav",
+      "wav_sha256": "bc6d53076694584301daf09c3bf0686efc8e9497c25f1000c0eba716fd04316a"
+    },
+    {
+      "id": "S60024",
+      "wav": "pathsim-i24/render-600S-60024-48k.wav",
+      "wav_sha256": "0b893bb6643c63471b382b7d27cdf678367b219a21418e99b913bdea800ceacc"
+    },
+    {
+      "id": "S60025",
+      "wav": "pathsim-i24/render-600S-60025-48k.wav",
+      "wav_sha256": "fd288084fa55aca62f250fd4296fa7a8c1470da8b03b28bbbeb79ef3b92af25a"
+    },
+    {
+      "id": "S60026",
+      "wav": "pathsim-i24/render-600S-60026-48k.wav",
+      "wav_sha256": "823deb63efc27970959ac31ff9520d08243c149699f8ffcc28eaacb7918ec514"
+    },
+    {
+      "id": "S60027",
+      "wav": "pathsim-i24/render-600S-60027-48k.wav",
+      "wav_sha256": "9648333d6e9e21120fb0547bdab5e8b01f846592a6a720d2a7830d91d2efbb27"
+    },
+    {
+      "id": "S60028",
+      "wav": "pathsim-i24/render-600S-60028-48k.wav",
+      "wav_sha256": "47bd63fd1f13be7881b8089fa459a95a3ea9d2380267f7a80d804482a9e90f49"
+    },
+    {
+      "id": "S60029",
+      "wav": "pathsim-i24/render-600S-60029-48k.wav",
+      "wav_sha256": "906041a07240b0ff58bef1ed02bca094a1573291fe344103123b72d9ca3c9d7f"
+    },
+    {
+      "id": "S60030",
+      "wav": "pathsim-i24/render-600S-60030-48k.wav",
+      "wav_sha256": "87e0f0e4d657f757c613f7554cace7b2f099142dbded0cd99e03923ea3a5f1b3"
+    },
+    {
+      "id": "S60031",
+      "wav": "pathsim-i24/render-600S-60031-48k.wav",
+      "wav_sha256": "d70bfeb195bafe206b8eebd3aaecdf77c5dbd962154a495e37b4187a3bce94ab"
+    },
+    {
+      "id": "S60032",
+      "wav": "pathsim-i24/render-600S-60032-48k.wav",
+      "wav_sha256": "d1a6ec862ff50ed1d380e0df5f612452c74c862a43c16f44180728507e81f1f8"
+    },
+    {
+      "id": "S60033",
+      "wav": "pathsim-i24/render-600S-60033-48k.wav",
+      "wav_sha256": "8dea638fdeb9b7defc822d2f21061563b71a666e9dacd7d3ff5de1e2fc53763a"
+    },
+    {
+      "id": "S60034",
+      "wav": "pathsim-i24/render-600S-60034-48k.wav",
+      "wav_sha256": "1af4b38ae67f4350042af4d08a14b7fa9c2db1899bc55300a9147528e4c7c164"
+    },
+    {
+      "id": "S60035",
+      "wav": "pathsim-i24/render-600S-60035-48k.wav",
+      "wav_sha256": "692dee74927e4b04481fee1d45382e109c08ff7b0f895a2808ff2a23fcab8f61"
+    },
+    {
+      "id": "S60036",
+      "wav": "pathsim-i24/render-600S-60036-48k.wav",
+      "wav_sha256": "b7e7ca826f0fb1103e171e695fbc712fbc28409f9b5ece6cbe9b0e5c12485722"
+    },
+    {
+      "id": "S60037",
+      "wav": "pathsim-i24/render-600S-60037-48k.wav",
+      "wav_sha256": "ded4591ed1a1591c4e8b05b8eca7221d6b819deb128c64733e9ca81399608def"
+    },
+    {
+      "id": "S60038",
+      "wav": "pathsim-i24/render-600S-60038-48k.wav",
+      "wav_sha256": "a2d328fe7c131141a152b18717a01588fa9dda5e7166e2a966f34379b9ca5a8e"
+    },
+    {
+      "id": "S60039",
+      "wav": "pathsim-i24/render-600S-60039-48k.wav",
+      "wav_sha256": "2c30bf14eb03cdb9f02180d60fc7fe043174fe16f2ff2fab1b437b34f851c721"
+    },
+    {
+      "id": "S60040",
+      "wav": "pathsim-i24/render-600S-60040-48k.wav",
+      "wav_sha256": "1ccc02f08c16a9f7da1dd06ccaba87696ace71b99c1fb6c7ef252021d395c326"
+    },
+    {
+      "id": "S60041",
+      "wav": "pathsim-i24/render-600S-60041-48k.wav",
+      "wav_sha256": "5be4b4cfe98c9361745eadc8459a9af3bd1c94e2acfa15bbde45eed00eaf8ff1"
+    },
+    {
+      "id": "S60042",
+      "wav": "pathsim-i24/render-600S-60042-48k.wav",
+      "wav_sha256": "2133452594afd8ea6ce7df32ca41b65100457e942e246eeabec848ffffa9c00d"
+    },
+    {
+      "id": "S60043",
+      "wav": "pathsim-i24/render-600S-60043-48k.wav",
+      "wav_sha256": "a400ebe346a3bbf28b6df4e26746aafc1ea60ebbbc35c3f9333d60b3df670501"
+    },
+    {
+      "id": "S60044",
+      "wav": "pathsim-i24/render-600S-60044-48k.wav",
+      "wav_sha256": "f34e904df280b8a7359f53af9f84e301262533c1f0c172aa9fc7bb37b8aa4b19"
+    },
+    {
+      "id": "S60045",
+      "wav": "pathsim-i24/render-600S-60045-48k.wav",
+      "wav_sha256": "8382ac4f26473c9eb890078e97d40edabdcb79da6515ef54bf126b0a69a4cdea"
+    },
+    {
+      "id": "S60046",
+      "wav": "pathsim-i24/render-600S-60046-48k.wav",
+      "wav_sha256": "09bc155d2b77f2ae8c15f397e5ab31e45a620af04f003194ab02cf54857a9303"
+    },
+    {
+      "id": "S60047",
+      "wav": "pathsim-i24/render-600S-60047-48k.wav",
+      "wav_sha256": "fa8805d3a247dada80a2a58f34ebb063eabfd4f8f228468d78542c74e88660aa"
+    },
+    {
+      "id": "S60048",
+      "wav": "pathsim-i24/render-600S-60048-48k.wav",
+      "wav_sha256": "bd6987e1f2ccc9f51ff4ba83f5205ceb1f94e820ac9a5d4828b8bccf440eb186"
+    },
+    {
+      "id": "S60049",
+      "wav": "pathsim-i24/render-600S-60049-48k.wav",
+      "wav_sha256": "d38fddcefcfe07e08c5849d2d1811dcfca2d790f6e8171b5eaa80e4c880b1437"
+    },
+    {
+      "id": "S60050",
+      "wav": "pathsim-i24/render-600S-60050-48k.wav",
+      "wav_sha256": "f15948c9b0de0299246798069da48fdd2998390ec0b43fa65b84b05b5422ce51"
+    },
+    {
+      "id": "S60051",
+      "wav": "pathsim-i24/render-600S-60051-48k.wav",
+      "wav_sha256": "f18f917c954a3d349e6db3be77d5027bd25301476f749e57ec377db2ad94b33d"
+    },
+    {
+      "id": "S60052",
+      "wav": "pathsim-i24/render-600S-60052-48k.wav",
+      "wav_sha256": "065f5b2b9fdbded959fb0b5573e780d21732a36f682a2c16808df4637cb3f1a5"
+    },
+    {
+      "id": "S60053",
+      "wav": "pathsim-i24/render-600S-60053-48k.wav",
+      "wav_sha256": "646b2bf100d949ec523014b096439d638e48877466b2cb9d472d1892fd7d4960"
+    },
+    {
+      "id": "S60054",
+      "wav": "pathsim-i24/render-600S-60054-48k.wav",
+      "wav_sha256": "8941c9da2fa8c8ffda1991cb7bb5b9ee46899bccef22eccbecf5b1c9272917de"
+    },
+    {
+      "id": "S60055",
+      "wav": "pathsim-i24/render-600S-60055-48k.wav",
+      "wav_sha256": "54dbb605afa02e3ed8a71a02e79bfb06f55b26e248a7e3e77d60a22af634b82a"
+    },
+    {
+      "id": "S60056",
+      "wav": "pathsim-i24/render-600S-60056-48k.wav",
+      "wav_sha256": "8dd5e73cd2be3221c7c1ee2d488aab037d882c4fdd6e6297076b7358a62bdf8b"
+    },
+    {
+      "id": "S60057",
+      "wav": "pathsim-i24/render-600S-60057-48k.wav",
+      "wav_sha256": "bec2c3b3471510926c86458be5b7695cb00596c2b14dda7f5e111577505181d6"
+    },
+    {
+      "id": "S60058",
+      "wav": "pathsim-i24/render-600S-60058-48k.wav",
+      "wav_sha256": "418f40bc466bb80a36b1a3c8e13279b6ab2b2c87f2064bdc0d57d058cbae4aa0"
+    },
+    {
+      "id": "S60059",
+      "wav": "pathsim-i24/render-600S-60059-48k.wav",
+      "wav_sha256": "809af957f698845870da6e926bfca4831a0f7f5a5d38755c651be6017acc006f"
+    },
+    {
+      "id": "S60060",
+      "wav": "pathsim-i24/render-600S-60060-48k.wav",
+      "wav_sha256": "1a660f65b071e340fa80300283de278b31bf9777360ad4579cd2f12466560890"
+    },
+    {
+      "id": "S60061",
+      "wav": "pathsim-i24/render-600S-60061-48k.wav",
+      "wav_sha256": "1f0b1cf350b600089517e56202ea0e9c67e553fcccaf41abcf6788c769940a3f"
+    },
+    {
+      "id": "S60062",
+      "wav": "pathsim-i24/render-600S-60062-48k.wav",
+      "wav_sha256": "76d29fd080f346f2f3d72d074eb57e4bca5e57a2c08961837592c5d2bc89b5b8"
+    },
+    {
+      "id": "S60063",
+      "wav": "pathsim-i24/render-600S-60063-48k.wav",
+      "wav_sha256": "eaaf1a2d7ff960528a1edcd44f181ce0d4a145e3aea263935d0299d2dc54baf2"
+    },
+    {
+      "id": "S60064",
+      "wav": "pathsim-i24/render-600S-60064-48k.wav",
+      "wav_sha256": "978466aecc950548f5ad352dddfa8a44425a70cf226c1bcbee64aea4879bbd06"
+    },
+    {
+      "id": "S60065",
+      "wav": "pathsim-i24/render-600S-60065-48k.wav",
+      "wav_sha256": "10fd17bd64ebbbec44e0a3dfd65b1f60cc6974fbc6d506f2a8230e7669eb11c7"
+    },
+    {
+      "id": "S60066",
+      "wav": "pathsim-i24/render-600S-60066-48k.wav",
+      "wav_sha256": "357453140d317b98cc2a4357d7ef27d4d6fa442f56c9a36e2522b581ab7c2bfc"
+    },
+    {
+      "id": "S60067",
+      "wav": "pathsim-i24/render-600S-60067-48k.wav",
+      "wav_sha256": "174b4f8b9b27d9eda97372ba4b09d169063e398ea3a08851597f36ef12a0333e"
+    },
+    {
+      "id": "S60068",
+      "wav": "pathsim-i24/render-600S-60068-48k.wav",
+      "wav_sha256": "63791f80b7221bd50e10cb3fa6e3c031b945665cff729f0af6a3a9767adab66a"
+    },
+    {
+      "id": "S60069",
+      "wav": "pathsim-i24/render-600S-60069-48k.wav",
+      "wav_sha256": "56fdf72ff992ed6daf219cd848de4260055f7cf41bfbe2b1da3f3de2155253ee"
+    },
+    {
+      "id": "S60070",
+      "wav": "pathsim-i24/render-600S-60070-48k.wav",
+      "wav_sha256": "df6a0a300856ef8e24ac95fc51fdcddc0e39fafa16d091377330439fb3eee139"
+    },
+    {
+      "id": "S60071",
+      "wav": "pathsim-i24/render-600S-60071-48k.wav",
+      "wav_sha256": "cfd58962d7006438285c9dd544b9f7a9203ae0f43c4caa936b769a85f5693f83"
+    },
+    {
+      "id": "S60072",
+      "wav": "pathsim-i24/render-600S-60072-48k.wav",
+      "wav_sha256": "6885c184ca1a6c3daa380a9f78778cc444ae757afcf3f13fc34e4056f8395c7b"
+    },
+    {
+      "id": "S60073",
+      "wav": "pathsim-i24/render-600S-60073-48k.wav",
+      "wav_sha256": "f94acd85c01f68437fb73c38848a593edc8cec42c09081dca1f05e5c11988b3c"
+    },
+    {
+      "id": "S60074",
+      "wav": "pathsim-i24/render-600S-60074-48k.wav",
+      "wav_sha256": "16a49d18b5f0a37dc54e378bffc3d99f7f315e8091753e9a2301fa3a2c7895f9"
+    },
+    {
+      "id": "S60075",
+      "wav": "pathsim-i24/render-600S-60075-48k.wav",
+      "wav_sha256": "18855c219ded0dc4a1aa97e91a7af887f77142014916095f4d3aa64ed5fc7ca1"
+    },
+    {
+      "id": "S60076",
+      "wav": "pathsim-i24/render-600S-60076-48k.wav",
+      "wav_sha256": "a9d80638e1999b5d2f6622cb7588b100447671ceb4b27e68e62391ac56f54986"
+    },
+    {
+      "id": "S60077",
+      "wav": "pathsim-i24/render-600S-60077-48k.wav",
+      "wav_sha256": "1a29bbd8ff5eeacd504804e705ec7bcb17228cd9da30d6166e520925d5f9349b"
+    },
+    {
+      "id": "S60078",
+      "wav": "pathsim-i24/render-600S-60078-48k.wav",
+      "wav_sha256": "260a07d703b66434c69eaa856d6b718e5cb568e0cf70b07b8af7f3fec458ccf9"
+    },
+    {
+      "id": "S60079",
+      "wav": "pathsim-i24/render-600S-60079-48k.wav",
+      "wav_sha256": "c38646de474928549cb7d3287e90784389c6f8a9e136c3af4b23cce30d0cf168"
+    },
+    {
+      "id": "S60080",
+      "wav": "pathsim-i24/render-600S-60080-48k.wav",
+      "wav_sha256": "0ce6e04fcb8d6d902c4e694fb954b194521ca80251b44abb596c3025271bfac7"
+    },
+    {
+      "id": "S60081",
+      "wav": "pathsim-i24/render-600S-60081-48k.wav",
+      "wav_sha256": "4d7b249a8d87478b75e9ef50e5d2ce7e0b9bf8c46ce1dc5073f1b674ee6587ce"
+    },
+    {
+      "id": "S60082",
+      "wav": "pathsim-i24/render-600S-60082-48k.wav",
+      "wav_sha256": "10a4854d174bb6ab1000edac946c198947ceff0a330b7c810d89a193817e816a"
+    },
+    {
+      "id": "S60083",
+      "wav": "pathsim-i24/render-600S-60083-48k.wav",
+      "wav_sha256": "7e19a37a0af9895f6bd9822c2c29daafd20c86c487f57010f5f7b146b9353f72"
+    },
+    {
+      "id": "S60084",
+      "wav": "pathsim-i24/render-600S-60084-48k.wav",
+      "wav_sha256": "060ff035c8494e2bcaa22c71cd88e7e3c9dae86e24aa2890930c7dd6bac8f294"
+    },
+    {
+      "id": "S60085",
+      "wav": "pathsim-i24/render-600S-60085-48k.wav",
+      "wav_sha256": "192c5b2be82cdc492d1a77b6e1fd748ebc6921013471ef656060969dad42b642"
+    },
+    {
+      "id": "S60086",
+      "wav": "pathsim-i24/render-600S-60086-48k.wav",
+      "wav_sha256": "93e47b7c68691c36009439f38d51db1ffc0609feb700dde06ea71f31f2da20bc"
+    },
+    {
+      "id": "S60087",
+      "wav": "pathsim-i24/render-600S-60087-48k.wav",
+      "wav_sha256": "6feca333838ed4083c369b17bede798dfe182ce28656ffeedd002613845f0f8c"
+    },
+    {
+      "id": "S60088",
+      "wav": "pathsim-i24/render-600S-60088-48k.wav",
+      "wav_sha256": "8885b14afd95166ad2aa332a9d8f24dcaac1673cf3a4be90cbc8df1b4d83ce68"
+    },
+    {
+      "id": "S60089",
+      "wav": "pathsim-i24/render-600S-60089-48k.wav",
+      "wav_sha256": "39eea2b64e7060b6673a14b665ceea3511617bf59607cb547536aae3e4240765"
+    },
+    {
+      "id": "S60090",
+      "wav": "pathsim-i24/render-600S-60090-48k.wav",
+      "wav_sha256": "d4b9b2d167f2d74f2c663a8010bded82f068d103cc3087906ecd173ff54bc7ef"
+    },
+    {
+      "id": "S60091",
+      "wav": "pathsim-i24/render-600S-60091-48k.wav",
+      "wav_sha256": "f996764294b95d9b1433a0b38862c9523d6e4abcc7b1156ca5b20c0e43ef116a"
+    },
+    {
+      "id": "S60092",
+      "wav": "pathsim-i24/render-600S-60092-48k.wav",
+      "wav_sha256": "7ef7126e905a91d1f5842a32ba390950d116b0aa45e3cdd0153676f2b02c364f"
+    },
+    {
+      "id": "S60093",
+      "wav": "pathsim-i24/render-600S-60093-48k.wav",
+      "wav_sha256": "856bb71c955008a4c31cc734c9c6d8623293cc0d552b8c31918baa191aa448f8"
+    },
+    {
+      "id": "S60094",
+      "wav": "pathsim-i24/render-600S-60094-48k.wav",
+      "wav_sha256": "aee105a133d8faed2fd30fee13baa10e877ba331941af784ba42d8acdefce2c7"
+    },
+    {
+      "id": "S60095",
+      "wav": "pathsim-i24/render-600S-60095-48k.wav",
+      "wav_sha256": "9c9efb4ad3f7b2c7f65aadb2018722c7716b79cfbdd5a917882180551ee6dc0c"
+    },
+    {
+      "id": "S60096",
+      "wav": "pathsim-i24/render-600S-60096-48k.wav",
+      "wav_sha256": "21701b7850f670f9d0084b655d291d6db49d58422611eb4464fee176a223971e"
+    },
+    {
+      "id": "S60097",
+      "wav": "pathsim-i24/render-600S-60097-48k.wav",
+      "wav_sha256": "c39c73d3687eda5dcbea01ee070fd0258a7e590c2fcdd66407a0c5abc01b27c0"
+    },
+    {
+      "id": "S60098",
+      "wav": "pathsim-i24/render-600S-60098-48k.wav",
+      "wav_sha256": "622b83e356f1adf8adbe019d394185094f299f8bdb2b159a92efe7f06b3291a9"
+    },
+    {
+      "id": "S60099",
+      "wav": "pathsim-i24/render-600S-60099-48k.wav",
+      "wav_sha256": "482956f264aef825e2459054bc79a94c8c51d236d7d1f92270c7a6af74613499"
+    }
+  ]
+}

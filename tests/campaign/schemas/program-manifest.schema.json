@@ -1,0 +1,693 @@
+{
+  "type": "object",
+  "required": [
+    "schema",
+    "campaign_id",
+    "labels",
+    "inputs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "ci-program.manifest/1"
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^campaign-[0-9a-f]{64}$"
+    },
+    "labels": {
+      "$ref": "#/$defs/labels"
+    },
+    "inputs": {
+      "$ref": "#/$defs/frozen"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ci-program.manifest/1",
+  "title": "Frozen campaign manifest, version 1",
+  "description": "program_manifest.py enforces the supported shape and semantic constraints using stdlib only. Campaign ID hashes canonical inputs; week/ref/tag labels are display-only. Plan-only never means measured. Resolved conformance cells are unsupported by the scaffold catalog. Calibration policy is externally reviewed input; no default tolerance or invented calibration is supplied. Host fingerprint is a record identity, not proof of runtime availability. Existing campaign.spec/1 adapter is limited to canonical 110A serial-tone rows and inherited B/C serial selector bindings; BW/WID/ALE are rejected. Calibration binds source identities, selected mode, rate/interleave/payload and all seed rules; no implicit seed reuse.",
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": [
+        "repository",
+        "sha"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "repository": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "id",
+        "repository",
+        "release_id",
+        "asset_id",
+        "asset",
+        "bytes",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "repository": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "release_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "asset_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "asset": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,159}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 68719476736
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "toolchain": {
+      "type": "object",
+      "required": [
+        "environment",
+        "tools_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "environment": {
+          "type": "string",
+          "pattern": "^(oci|host)-sha256:[0-9a-f]{64}$"
+        },
+        "tools_sha256": {
+          "type": "object",
+          "required": [
+            "tx",
+            "channel",
+            "decode"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "tx": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "channel": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "decode": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "resample": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "rx_decode": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "selection": {
+      "type": "object",
+      "required": [
+        "cell",
+        "mode",
+        "intent"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cell": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "intent": {
+          "enum": [
+            "regression",
+            "characterization"
+          ]
+        }
+      }
+    },
+    "calibration_policy": {
+      "type": "object",
+      "required": [
+        "id",
+        "reference_sha256",
+        "reference_bandwidth_hz",
+        "tolerance_db",
+        "minimum_samples"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "reference_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "reference_bandwidth_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "tolerance_db": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minimum_samples": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "required": [
+        "week",
+        "requested_refs",
+        "requested_release_tags"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "week": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-W[0-9]{2}$"
+        },
+        "requested_refs": {
+          "type": "object",
+          "required": [
+            "core",
+            "terminal",
+            "waveform",
+            "workspace"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "core": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "terminal": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "waveform": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "workspace": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        },
+        "requested_release_tags": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      }
+    },
+    "frozen": {
+      "type": "object",
+      "required": [
+        "sources",
+        "catalog",
+        "scorer",
+        "toolchain",
+        "configuration",
+        "selections",
+        "inputs",
+        "baseline_input",
+        "calibration_input",
+        "calibration_policy",
+        "reserve_bytes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sources": {
+          "type": "object",
+          "required": [
+            "core",
+            "terminal",
+            "waveform",
+            "workspace"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "core": {
+              "$ref": "#/$defs/source"
+            },
+            "terminal": {
+              "$ref": "#/$defs/source"
+            },
+            "waveform": {
+              "$ref": "#/$defs/source"
+            },
+            "workspace": {
+              "$ref": "#/$defs/source"
+            }
+          }
+        },
+        "catalog": {
+          "type": "object",
+          "required": [
+            "sha256",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "value": {
+              "$ref": "../catalog/modes.schema.json"
+            }
+          }
+        },
+        "scorer": {
+          "type": "object",
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "tests/campaign/lib/score.py"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "toolchain": {
+          "$ref": "#/$defs/toolchain"
+        },
+        "configuration": {
+          "$ref": "spec.schema.json"
+        },
+        "selections": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/selection"
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/asset"
+          }
+        },
+        "baseline_input": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calibration_input": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calibration_policy": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/calibration_policy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reserve_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1152921504606846976
+        }
+      }
+    },
+    "calibration_evidence": {
+      "type": "object",
+      "required": [
+        "schema",
+        "toolchain_sha256",
+        "channel_configuration_sha256",
+        "policy_sha256",
+        "valid_until",
+        "samples",
+        "observed_at",
+        "sources_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "ci-program.channel-calibration/1"
+        },
+        "toolchain_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "channel_configuration_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "policy_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "samples": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100000,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "reference_sha256",
+              "reference_bandwidth_hz",
+              "expected_snr_db",
+              "measured_snr_db",
+              "cell"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "reference_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "reference_bandwidth_hz": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "expected_snr_db": {
+                "type": "number"
+              },
+              "measured_snr_db": {
+                "type": "number"
+              },
+              "cell": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            }
+          }
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sources_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "required": [
+        "sources",
+        "toolchain",
+        "configuration",
+        "selections",
+        "inputs",
+        "baseline_input",
+        "calibration_input",
+        "calibration_policy",
+        "reserve_bytes",
+        "schema",
+        "week"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sources": {
+          "type": "object",
+          "required": [
+            "core",
+            "terminal",
+            "waveform",
+            "workspace"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "core": {
+              "type": "object",
+              "required": [
+                "repository",
+                "ref"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "repository": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+                },
+                "ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              }
+            },
+            "terminal": {
+              "type": "object",
+              "required": [
+                "repository",
+                "ref"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "repository": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+                },
+                "ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              }
+            },
+            "waveform": {
+              "type": "object",
+              "required": [
+                "repository",
+                "ref"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "repository": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+                },
+                "ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              }
+            },
+            "workspace": {
+              "type": "object",
+              "required": [
+                "repository",
+                "ref"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "repository": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+                },
+                "ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              }
+            }
+          }
+        },
+        "toolchain": {
+          "$ref": "#/$defs/toolchain"
+        },
+        "configuration": {
+          "$ref": "spec.schema.json"
+        },
+        "selections": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/selection"
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "repository",
+              "asset",
+              "bytes",
+              "sha256",
+              "tag"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "repository": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+              },
+              "asset": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,159}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 68719476736
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            }
+          }
+        },
+        "baseline_input": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calibration_input": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calibration_policy": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/calibration_policy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reserve_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1152921504606846976
+        },
+        "schema": {
+          "const": "ci-program.request/1"
+        },
+        "week": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-W[0-9]{2}$"
+        }
+      }
+    }
+  }
+}

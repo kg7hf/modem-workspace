@@ -1,0 +1,213 @@
+{
+  "schema": "continuous-dwells.inputs/1",
+  "id": "retained-hour-v1",
+  "acceptance_source": "compliance RUNBOOK section 5.2; numeric adaptive policy approved 2026-10-16",
+  "adaptive_max_bad_frames": 95,
+  "adaptive_review_above": 59,
+  "cases": {
+    "2400L": {
+      "mode": "2400L",
+      "rate": 2400,
+      "payload_seconds": 3600,
+      "seed": 60000,
+      "pattern": "pn11",
+      "expected_stream_blocks": 751,
+      "files": {
+        "capture.wav": {
+          "sha256": "5d997c8deb53f92713f1622e82b7b1de92dbb1b1f44dd06cf9924d766a2b090b",
+          "bytes": 346617644
+        },
+        "payload.bin": {
+          "sha256": "30f1ccb73f08341a567f12383992ecf5822c2d78f703ea90943676b4edbf67f3",
+          "bytes": 1080000
+        }
+      },
+      "pcm": {
+        "frames": 173308800,
+        "sample_rate": 48000,
+        "channels": 1,
+        "sample_width": 2
+      },
+      "generation": {
+        "provenance_sha256": "346c53134ae356b42d50e8c518685819154bae60a037966261cf5a11ceab14cf",
+        "snr_offset_db": -0.4,
+        "binaries": {
+          "tx_to_pcm": "3e636afe33d71b941a4256b2016797ece0ddbde331cb4ee3bc968f97dd9260f1",
+          "wav_resample": "3b2531e5be4afe1071c9610d3155fe059ed8ed41f8c91e9f92431d48aa27c17a",
+          "decoder": "0061a0d6f085f448fc4d1b17fe1b32abbd783f40113bee012e75a9b805f521cb",
+          "pathsim": "77461211d592912310dfff5f4ad374e51cfd8c3c2e4905d33fa58b5b6bb1187c"
+        }
+      }
+    },
+    "1200L": {
+      "mode": "1200L",
+      "rate": 1200,
+      "payload_seconds": 3600,
+      "seed": 60000,
+      "pattern": "pn11",
+      "expected_stream_blocks": 751,
+      "files": {
+        "capture.wav": {
+          "sha256": "1eb2463329b324b41f7e3880b7b8c4928c52d232881ffd4c0093cf42d0343859",
+          "bytes": 346617644
+        },
+        "payload.bin": {
+          "sha256": "db6c527860a08c8ca08bbdf11725d26f7622c61603d3c6a484350c1ae93f05ec",
+          "bytes": 540000
+        }
+      },
+      "pcm": {
+        "frames": 173308800,
+        "sample_rate": 48000,
+        "channels": 1,
+        "sample_width": 2
+      },
+      "generation": {
+        "provenance_sha256": "1cc529e4910f5313b54fc42456f64167dc4f0ab3abcc7f1b6482d6086de62da0",
+        "snr_offset_db": -0.4,
+        "binaries": {
+          "tx_to_pcm": "3e636afe33d71b941a4256b2016797ece0ddbde331cb4ee3bc968f97dd9260f1",
+          "wav_resample": "3b2531e5be4afe1071c9610d3155fe059ed8ed41f8c91e9f92431d48aa27c17a",
+          "decoder": "0061a0d6f085f448fc4d1b17fe1b32abbd783f40113bee012e75a9b805f521cb",
+          "pathsim": "77461211d592912310dfff5f4ad374e51cfd8c3c2e4905d33fa58b5b6bb1187c"
+        }
+      }
+    },
+    "600L": {
+      "mode": "600L",
+      "rate": 600,
+      "payload_seconds": 3600,
+      "seed": 60000,
+      "pattern": "pn11",
+      "expected_stream_blocks": 751,
+      "files": {
+        "capture.wav": {
+          "sha256": "162460ff00409cc98cbbe704e2aa7c0a723c430c50bdca4d079c3578e42c8541",
+          "bytes": 346617644
+        },
+        "payload.bin": {
+          "sha256": "7097c0339eae6b60bfe17f2563b88fec7043a2c4b888450ed756910001cd0625",
+          "bytes": 270000
+        }
+      },
+      "pcm": {
+        "frames": 173308800,
+        "sample_rate": 48000,
+        "channels": 1,
+        "sample_width": 2
+      },
+      "generation": {
+        "provenance_sha256": "37d1256531f54557b8e9237f8cd8df9a1f82f4a42e69e69845347baae1d34b3a",
+        "snr_offset_db": -0.4,
+        "binaries": {
+          "tx_to_pcm": "3e636afe33d71b941a4256b2016797ece0ddbde331cb4ee3bc968f97dd9260f1",
+          "wav_resample": "3b2531e5be4afe1071c9610d3155fe059ed8ed41f8c91e9f92431d48aa27c17a",
+          "decoder": "0061a0d6f085f448fc4d1b17fe1b32abbd783f40113bee012e75a9b805f521cb",
+          "pathsim": "77461211d592912310dfff5f4ad374e51cfd8c3c2e4905d33fa58b5b6bb1187c"
+        }
+      }
+    },
+    "300L": {
+      "mode": "300L",
+      "rate": 300,
+      "payload_seconds": 3600,
+      "seed": 60000,
+      "pattern": "pn11",
+      "expected_stream_blocks": 751,
+      "files": {
+        "capture.wav": {
+          "sha256": "53e0d965d4058a43f0ff7c1dce7dc7c44e700f489fadb91068ccbe2abf24db96",
+          "bytes": 346617644
+        },
+        "payload.bin": {
+          "sha256": "8e73924c0c7741d5aaed2e933884fa2a91c176073256b01f15ea01cf6182b7b0",
+          "bytes": 135000
+        }
+      },
+      "pcm": {
+        "frames": 173308800,
+        "sample_rate": 48000,
+        "channels": 1,
+        "sample_width": 2
+      },
+      "generation": {
+        "provenance_sha256": "8cac7b13637224413a53fbce4fbe02b5c5a2220f88d3809980e0a17654281a1c",
+        "snr_offset_db": -0.4,
+        "binaries": {
+          "tx_to_pcm": "3e636afe33d71b941a4256b2016797ece0ddbde331cb4ee3bc968f97dd9260f1",
+          "wav_resample": "3b2531e5be4afe1071c9610d3155fe059ed8ed41f8c91e9f92431d48aa27c17a",
+          "decoder": "0061a0d6f085f448fc4d1b17fe1b32abbd783f40113bee012e75a9b805f521cb",
+          "pathsim": "77461211d592912310dfff5f4ad374e51cfd8c3c2e4905d33fa58b5b6bb1187c"
+        }
+      }
+    },
+    "150L": {
+      "mode": "150L",
+      "rate": 150,
+      "payload_seconds": 3600,
+      "seed": 60000,
+      "pattern": "pn11",
+      "expected_stream_blocks": 751,
+      "files": {
+        "capture.wav": {
+          "sha256": "0b854683def5a54000df9ffabda295d006cf065ac0218392e1dcfb2049b50708",
+          "bytes": 346617644
+        },
+        "payload.bin": {
+          "sha256": "a4b7a7687f8d4653478fef733f83b4acf9bb776be4ef2a0301aae0dba436143e",
+          "bytes": 67500
+        }
+      },
+      "pcm": {
+        "frames": 173308800,
+        "sample_rate": 48000,
+        "channels": 1,
+        "sample_width": 2
+      },
+      "generation": {
+        "provenance_sha256": "59acc56a4ce13fdcc0e40c7159cf53d2b74f4bd8b213519f8fda7cbbfb810f59",
+        "snr_offset_db": -0.4,
+        "binaries": {
+          "tx_to_pcm": "3e636afe33d71b941a4256b2016797ece0ddbde331cb4ee3bc968f97dd9260f1",
+          "wav_resample": "3b2531e5be4afe1071c9610d3155fe059ed8ed41f8c91e9f92431d48aa27c17a",
+          "decoder": "0061a0d6f085f448fc4d1b17fe1b32abbd783f40113bee012e75a9b805f521cb",
+          "pathsim": "77461211d592912310dfff5f4ad374e51cfd8c3c2e4905d33fa58b5b6bb1187c"
+        }
+      }
+    },
+    "75L": {
+      "mode": "75L",
+      "rate": 75,
+      "payload_seconds": 3600,
+      "seed": 60000,
+      "pattern": "pn11",
+      "expected_stream_blocks": 751,
+      "files": {
+        "capture.wav": {
+          "sha256": "e76e43368770ffc82ca1060537ef6eb457040d296cd18447993f4989548d6ed4",
+          "bytes": 346617644
+        },
+        "payload.bin": {
+          "sha256": "adf2381602cae64878bd7d28f03e19016fd97fda345cebbfe37a74844b95636d",
+          "bytes": 33750
+        }
+      },
+      "pcm": {
+        "frames": 173308800,
+        "sample_rate": 48000,
+        "channels": 1,
+        "sample_width": 2
+      },
+      "generation": {
+        "provenance_sha256": "9494e184a84167624966c519e4c6a5e942800a033d155697599f015bae44a810",
+        "snr_offset_db": -0.4,
+        "binaries": {
+          "tx_to_pcm": "3e636afe33d71b941a4256b2016797ece0ddbde331cb4ee3bc968f97dd9260f1",
+          "wav_resample": "3b2531e5be4afe1071c9610d3155fe059ed8ed41f8c91e9f92431d48aa27c17a",
+          "decoder": "0061a0d6f085f448fc4d1b17fe1b32abbd783f40113bee012e75a9b805f521cb",
+          "pathsim": "77461211d592912310dfff5f4ad374e51cfd8c3c2e4905d33fa58b5b6bb1187c"
+        }
+      }
+    }
+  }
+}

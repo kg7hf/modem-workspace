@@ -1,0 +1,397 @@
+{
+  "schema": "public-test-data/1",
+  "copyright": "2026 Paul R. Decker",
+  "license": "GPL-3.0-or-later",
+  "packages": {
+    "first-path-v1": {
+      "repository": "kg7hf/modem-core",
+      "tag": "testdata-first-path-v1",
+      "asset": "testdata-first-path-v1.zip",
+      "format": "zip",
+      "published": true,
+      "bytes": 5962350,
+      "sha256": "ea23f7194873ae088105322baea529d82a0fa5179fa4912b129a745874b2438c",
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "first-path-v1/cases.json": {
+          "bytes": 35525,
+          "sha256": "f2318602f40128597252dea10f938d8b71c9ebd25a84a5990a3536c0c6a77254"
+        },
+        "first-path-v1/clean/fp1-echo-group.wav": {
+          "bytes": 921644,
+          "sha256": "20ebdc58094215d43254e5ef70603c2d5983f7555864be5ec14ac0a7c2c438b0"
+        },
+        "first-path-v1/clean/fp2-window.wav": {
+          "bytes": 921644,
+          "sha256": "5dcc14c192aed7c10cd550518791d009bc9fc77f1e8f919db8b5e78b629349a3"
+        },
+        "first-path-v1/clean/fp3-faded-direct.wav": {
+          "bytes": 921644,
+          "sha256": "20ebdc58094215d43254e5ef70603c2d5983f7555864be5ec14ac0a7c2c438b0"
+        },
+        "first-path-v1/clean/fp4-phase-short.wav": {
+          "bytes": 115244,
+          "sha256": "3c58947d408a657d50c692317da6ffc24f976c781ae02737448f70fc5d0b68d6"
+        },
+        "first-path-v1/clean/fp5-sidelobe-path.wav": {
+          "bytes": 921644,
+          "sha256": "20ebdc58094215d43254e5ef70603c2d5983f7555864be5ec14ac0a7c2c438b0"
+        },
+        "first-path-v1/clean/fp6-phase-long.wav": {
+          "bytes": 921644,
+          "sha256": "5dcc14c192aed7c10cd550518791d009bc9fc77f1e8f919db8b5e78b629349a3"
+        },
+        "first-path-v1/fp1-echo-group.json": {
+          "bytes": 16750,
+          "sha256": "7b94336739590b563236b4803fe6e89fc9b4241b9d026dba64168e68fa7e6d26"
+        },
+        "first-path-v1/fp1-echo-group.wav": {
+          "bytes": 1017644,
+          "sha256": "a75a720435669579718598d26139aeec16df826d22411d78f4117669d5a0f121"
+        },
+        "first-path-v1/fp2-window.json": {
+          "bytes": 16465,
+          "sha256": "460ef3d2780094676913b14358890b518ea3f8279760000c26c392ead2765ba9"
+        },
+        "first-path-v1/fp2-window.wav": {
+          "bytes": 1017644,
+          "sha256": "c963a864a1c19c43087b2201fbb7bb6333151e5c3bb301c244ec00f3fa6bb691"
+        },
+        "first-path-v1/fp3-faded-direct.json": {
+          "bytes": 16557,
+          "sha256": "648c121d75f8d436b838ff31203126196fb5772cd45f8284c57cae41135a42c4"
+        },
+        "first-path-v1/fp3-faded-direct.wav": {
+          "bytes": 1017644,
+          "sha256": "5816c287dd80a56ead521f6621f79a7ff79873f191ca48388a3163839fc5d5fe"
+        },
+        "first-path-v1/fp4-phase-short.json": {
+          "bytes": 18229,
+          "sha256": "79ef7fce2107ed52ac8d4fc4bc01b03fd89c10e232f99926b883c41a00da827c"
+        },
+        "first-path-v1/fp4-phase-short.wav": {
+          "bytes": 211244,
+          "sha256": "25e6ec8c79fa24ffbfc7a4298f939713ac3910e6f743168b383eef858a48c4ff"
+        },
+        "first-path-v1/fp5-sidelobe-path.json": {
+          "bytes": 16840,
+          "sha256": "f2c50af77c5c23045040f6540f7682c6f4182d1141ca570bcab464620166f9bb"
+        },
+        "first-path-v1/fp5-sidelobe-path.wav": {
+          "bytes": 1017644,
+          "sha256": "b0548e4a08e06e2ec433b21176dec8398694903f7e2e93f5700f18940697ed51"
+        },
+        "first-path-v1/fp6-phase-long.json": {
+          "bytes": 18218,
+          "sha256": "31a1c1715f78430eb5fd02a19fcff34ebdb8f50729da5721ada6d09b53dfb816"
+        },
+        "first-path-v1/fp6-phase-long.wav": {
+          "bytes": 1017644,
+          "sha256": "e9263401831a606c1b11816897d8a799e2ba8f0b42bb73a5fe93751f44a0a43c"
+        },
+        "first-path-v1/INDEX.sha256": {
+          "bytes": 1805,
+          "sha256": "833cc54b6b1400bc0e5beeec2d2a1a1fedb85539babb4dee4dc01c5d05becabe"
+        },
+        "first-path-v1/README.md": {
+          "bytes": 5837,
+          "sha256": "de773b1b7c6dc4c8e4217b674e84de6945286751d43122f880509fd41f7a5c59"
+        },
+        "first-path-v1/VERSION": {
+          "bytes": 14,
+          "sha256": "08fc1d8376e51ac15d2ea643805cc3df76072738b3d7a2573476418f528c276a"
+        }
+      }
+    },
+    "cw-reference-v1": {
+      "repository": "kg7hf/modem-core",
+      "tag": "testdata-cw-reference-v1",
+      "asset": "cw-reference-v1.zip",
+      "format": "zip",
+      "published": true,
+      "bytes": 1483042,
+      "sha256": "a836da85b34789bd6affeb2adcdc266e46786edd07be18a760e55a2cab0864ec",
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "cw-reference-v1/COPYING": {
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        "cw-reference-v1/README.md": {
+          "bytes": 1432,
+          "sha256": "a578e0b8ef21c0d1c35deb2fbe0e6e0eb382a51561f71c21bb2a13476fe5278b"
+        },
+        "cw-reference-v1/comb.report.json": {
+          "bytes": 282,
+          "sha256": "d352763d1155b6a58685d7b7a12567403d235f56f6be2854e0853e9f2a118839"
+        },
+        "cw-reference-v1/comb.residual.f32": {
+          "bytes": 28800,
+          "sha256": "19a9b0eb3572bcbee480f15089a756416b5ec8619f8f95fc78658f727be4fbf9"
+        },
+        "cw-reference-v1/comb.wav": {
+          "bytes": 288044,
+          "sha256": "038079c0c1c895545bc6952962fe5a60775882a460a9828cdd5fc20135100f67"
+        },
+        "cw-reference-v1/keyed.cleaned.f32": {
+          "bytes": 480000,
+          "sha256": "afc1550423451bae647d53be3075aa9faca3dd149bcb36bec9d7eb7d6da2af0e"
+        },
+        "cw-reference-v1/keyed.report.json": {
+          "bytes": 762,
+          "sha256": "7d46f597306b9bbdf2e34c885cb63cf5858c9b6b810ff3fd152b91fabb5db88d"
+        },
+        "cw-reference-v1/keyed.residual.f32": {
+          "bytes": 24000,
+          "sha256": "92a12ed20f463babaec777239d324b75e08224e176ab025bd899bffdee5992bb"
+        },
+        "cw-reference-v1/keyed.wav": {
+          "bytes": 240044,
+          "sha256": "d1348b33f439dee08e91d77020a78d314032f4252ed728a7a9979811aa878fa3"
+        },
+        "cw-reference-v1/manifest.json": {
+          "bytes": 1009,
+          "sha256": "b0ad57069186211e3ce7a6a161ea3274057af782d30f05ac3e984ebbf571f585"
+        },
+        "cw-reference-v1/pileup.cleaned.f32": {
+          "bytes": 384000,
+          "sha256": "1b4795022ce56e30de1b0996e6d673ead87a660cbf0a29801f59ab0bdab3c257"
+        },
+        "cw-reference-v1/pileup.report.json": {
+          "bytes": 1208,
+          "sha256": "6543594a9f37540c6f12725539cf06039828ef95306993c7d42b2e1ced869705"
+        },
+        "cw-reference-v1/pileup.residual.f32": {
+          "bytes": 19200,
+          "sha256": "2c4f08cad88e4e9fb07d8b9dbbc8617f14fb412689abd027cf552562c728190a"
+        },
+        "cw-reference-v1/pileup.wav": {
+          "bytes": 192044,
+          "sha256": "cd70db4f792d97dd105398c36151c49b437d06b2115df81cef27e5a488026e8e"
+        },
+        "cw-reference-v1/INDEX.sha256": {
+          "bytes": 1134,
+          "sha256": "ecd1461452a45df9ec12de27adadbc4f8852ab29015e1308731f6491933eeb6e"
+        }
+      }
+    },
+    "image-a-v1": {
+      "repository": "kg7hf/modem-workspace",
+      "tag": "image-a-v1",
+      "asset": "image-a-v1.zip",
+      "format": "zip",
+      "published": true,
+      "bytes": 8677158,
+      "sha256": "ad603d84cc13e719eb11ad5641597ae580c7b48825d4e9c0661f194ad1cbd1a7",
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "image-a-v1/COPYING": {
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        "image-a-v1/FSRAND.WAV": {
+          "bytes": 8640044,
+          "sha256": "7bbbefe6fc44bd89d172bb6ebc795c951cc7cd0eb2596d24ee9188c8bc260866"
+        },
+        "image-a-v1/INDEX.sha256": {
+          "bytes": 227,
+          "sha256": "2a49227e68c49817237221077a34042dd03165beca114befa198a79340ae6a05"
+        },
+        "image-a-v1/README.md": {
+          "bytes": 1248,
+          "sha256": "8a6f8ad457697888be29512a66c560a827cb0624d0cb04d5b89c08d8a625c228"
+        }
+      }
+    },
+    "continuous-2400l": {
+      "repository": "kg7hf/modem-workspace",
+      "tag": "continuous-inputs-v1",
+      "format": "tar.gz",
+      "published": true,
+      "license": "GPL-3.0-or-later",
+      "license_notice": "continuous-inputs-notices-v1",
+      "files": {
+        "capture.wav": {
+          "sha256": "5d997c8deb53f92713f1622e82b7b1de92dbb1b1f44dd06cf9924d766a2b090b",
+          "bytes": 346617644
+        },
+        "payload.bin": {
+          "sha256": "30f1ccb73f08341a567f12383992ecf5822c2d78f703ea90943676b4edbf67f3",
+          "bytes": 1080000
+        }
+      },
+      "asset": "dwell-2400L.tar.gz",
+      "bytes": 324350579,
+      "sha256": "163cac3bbe3b6322362e6b8a80f1642735033d382896d82e9327941d79d44582"
+    },
+    "continuous-1200l": {
+      "repository": "kg7hf/modem-workspace",
+      "tag": "continuous-inputs-v1",
+      "format": "tar.gz",
+      "published": true,
+      "license": "GPL-3.0-or-later",
+      "license_notice": "continuous-inputs-notices-v1",
+      "files": {
+        "capture.wav": {
+          "sha256": "1eb2463329b324b41f7e3880b7b8c4928c52d232881ffd4c0093cf42d0343859",
+          "bytes": 346617644
+        },
+        "payload.bin": {
+          "sha256": "db6c527860a08c8ca08bbdf11725d26f7622c61603d3c6a484350c1ae93f05ec",
+          "bytes": 540000
+        }
+      },
+      "asset": "dwell-1200L.tar.gz",
+      "bytes": 325626873,
+      "sha256": "3aed73aa6defb05d5fd99699a38f3d5dcf9e55d30bc0d9a29e9ce5a97cd0d6b2"
+    },
+    "continuous-600l": {
+      "repository": "kg7hf/modem-workspace",
+      "tag": "continuous-inputs-v1",
+      "format": "tar.gz",
+      "published": true,
+      "license": "GPL-3.0-or-later",
+      "license_notice": "continuous-inputs-notices-v1",
+      "files": {
+        "capture.wav": {
+          "sha256": "162460ff00409cc98cbbe704e2aa7c0a723c430c50bdca4d079c3578e42c8541",
+          "bytes": 346617644
+        },
+        "payload.bin": {
+          "sha256": "7097c0339eae6b60bfe17f2563b88fec7043a2c4b888450ed756910001cd0625",
+          "bytes": 270000
+        }
+      },
+      "asset": "dwell-600L.tar.gz",
+      "bytes": 327451182,
+      "sha256": "6df25d5425e7596454e29be436d8c8490a67fabecc425c483d242c959a38fdc6"
+    },
+    "continuous-300l": {
+      "repository": "kg7hf/modem-workspace",
+      "tag": "continuous-inputs-v1",
+      "format": "tar.gz",
+      "published": true,
+      "license": "GPL-3.0-or-later",
+      "license_notice": "continuous-inputs-notices-v1",
+      "files": {
+        "capture.wav": {
+          "sha256": "53e0d965d4058a43f0ff7c1dce7dc7c44e700f489fadb91068ccbe2abf24db96",
+          "bytes": 346617644
+        },
+        "payload.bin": {
+          "sha256": "8e73924c0c7741d5aaed2e933884fa2a91c176073256b01f15ea01cf6182b7b0",
+          "bytes": 135000
+        }
+      },
+      "asset": "dwell-300L.tar.gz",
+      "bytes": 328354070,
+      "sha256": "6e2bd1add5ef0b656c3f41d58db9c8a53e6793c9163b094bb8bd11ab29a10fa3"
+    },
+    "continuous-150l": {
+      "repository": "kg7hf/modem-workspace",
+      "tag": "continuous-inputs-v1",
+      "format": "tar.gz",
+      "published": true,
+      "license": "GPL-3.0-or-later",
+      "license_notice": "continuous-inputs-notices-v1",
+      "files": {
+        "capture.wav": {
+          "sha256": "0b854683def5a54000df9ffabda295d006cf065ac0218392e1dcfb2049b50708",
+          "bytes": 346617644
+        },
+        "payload.bin": {
+          "sha256": "a4b7a7687f8d4653478fef733f83b4acf9bb776be4ef2a0301aae0dba436143e",
+          "bytes": 67500
+        }
+      },
+      "asset": "dwell-150L.tar.gz",
+      "bytes": 329521782,
+      "sha256": "6703a3b0ce0e37bebe300b754850fe425f439af30bc0e980cf933fed6f02f282"
+    },
+    "continuous-75l": {
+      "repository": "kg7hf/modem-workspace",
+      "tag": "continuous-inputs-v1",
+      "format": "tar.gz",
+      "published": true,
+      "license": "GPL-3.0-or-later",
+      "license_notice": "continuous-inputs-notices-v1",
+      "files": {
+        "capture.wav": {
+          "sha256": "e76e43368770ffc82ca1060537ef6eb457040d296cd18447993f4989548d6ed4",
+          "bytes": 346617644
+        },
+        "payload.bin": {
+          "sha256": "adf2381602cae64878bd7d28f03e19016fd97fda345cebbfe37a74844b95636d",
+          "bytes": 33750
+        }
+      },
+      "asset": "dwell-75L.tar.gz",
+      "bytes": 331922663,
+      "sha256": "d93d556cf345adbf78bc4db910304efae5576b5cd913eab3372667ca262715fd"
+    },
+    "continuous-inputs-notices-v1": {
+      "repository": "kg7hf/modem-workspace",
+      "tag": "continuous-inputs-notices-v1",
+      "asset": "continuous-inputs-notices-v1.zip",
+      "format": "zip",
+      "published": true,
+      "bytes": 50364,
+      "sha256": "fcdcfd6a31fe3978356d8220bec5380ac88c739406cb503a3d5be9ffc970063b",
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "continuous-inputs-notices-v1/COPYING": {
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        "continuous-inputs-notices-v1/INDEX.sha256": {
+          "bytes": 322,
+          "sha256": "d060a041c657716aefddff67babd2ba761807a4f2a3b577f54aa819a6cd78181"
+        },
+        "continuous-inputs-notices-v1/README.md": {
+          "bytes": 2539,
+          "sha256": "61d90ea72084184e569622b80ab1a63a7c21a65b29b368dd3186dd50f94bee3f"
+        },
+        "continuous-inputs-notices-v1/archive-pins.json": {
+          "bytes": 4144,
+          "sha256": "138bf421fdf0a810df31ca2bc571a8724e9255a3869b6ba7f09fea08a5e22838"
+        },
+        "continuous-inputs-notices-v1/retained-hour-v1.json": {
+          "bytes": 7386,
+          "sha256": "0d0365bdbb0b949727be7e7d9b341444117d5ccd62fd8742e1ede12e37bd039b"
+        }
+      }
+    },
+    "m141-ion2g-call-v1": {
+      "repository": "kg7hf/modem-workspace",
+      "tag": "m141-ion2g-call-v1",
+      "asset": "m141-ion2g-call-v1.zip",
+      "format": "zip",
+      "published": true,
+      "bytes": 3686338,
+      "sha256": "c45f46ab64d7dad6e46e8ad4287b2b1f917383f87783357c8c5d35c95be37c74",
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "m141-ion2g-call-v1/COPYING": {
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        "m141-ion2g-call-v1/INDEX.sha256": {
+          "bytes": 326,
+          "sha256": "5a003f87000e7ffe4fd80ab03df8d2eb39fe4bbfe7d70fe20e906ecc2880739b"
+        },
+        "m141-ion2g-call-v1/README.md": {
+          "bytes": 2087,
+          "sha256": "005f6735569bb45a8e1fe36b95eb958796a68382bf3cf11b1eb0dd18c9149746"
+        },
+        "m141-ion2g-call-v1/ion2g-call-48000-mono-le.raw": {
+          "bytes": 1824000,
+          "sha256": "427f1c643253e55d02da38a84b26ad8e35ed95f2253f8a3844960fae6d8e9605"
+        },
+        "m141-ion2g-call-v1/ion2g-call.wav": {
+          "bytes": 1824044,
+          "sha256": "0074c233fe0f53ce6f865efd384a0fa585032aabced5195e732df1bf919f4eaa"
+        }
+      }
+    }
+  }
+}
