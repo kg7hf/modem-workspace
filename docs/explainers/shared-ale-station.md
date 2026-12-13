@@ -144,7 +144,7 @@ sequenceDiagram
     participant UI as ALE screen
     participant Worker as Controller worker and StationRuntime
     participant Provider as Selected station provider
-    participant Station as PC engine or firmware station
+    participant Station as Local adapter/engine<br/>or firmware endpoint/station
     UI->>Worker: Scan action
     Worker->>Provider: submit(request with correlation and scope)
     Provider-->>Worker: Provider admission
