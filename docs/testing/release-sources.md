@@ -11,9 +11,9 @@ select the listed commit when comparing results with this set.
 | [modem-core](https://github.com/kg7hf/modem-core) | `8836840f692331fb287f5e6d854e7fbc18f37f8f` | [Contributor guide](https://github.com/kg7hf/modem-core/blob/8836840f692331fb287f5e6d854e7fbc18f37f8f/CONTRIBUTING.md) |
 | [radio-control](https://github.com/kg7hf/radio-control) | `5a0c58067ae4c935d3b5010ed40d806f4d2e469e` | [Build and install](https://github.com/kg7hf/radio-control/blob/5a0c58067ae4c935d3b5010ed40d806f4d2e469e/README.md) |
 | [os-frameworks](https://github.com/kg7hf/os-frameworks) | `2e42869aaee7b96a6373931da098ac04462aaae5` | [Build and test](https://github.com/kg7hf/os-frameworks/blob/2e42869aaee7b96a6373931da098ac04462aaae5/docs/public-build.md) |
-| [modem-firmware](https://github.com/kg7hf/modem-firmware) | `62279a5e70d50f6893fd6c8a713e04a90ea89f42` | [Dependencies, board builds and host tests](https://github.com/kg7hf/modem-firmware/blob/62279a5e70d50f6893fd6c8a713e04a90ea89f42/docs/public/build-and-test.md) |
-| [modem-terminal](https://github.com/kg7hf/modem-terminal) | `4db417c1a0c5bebdb7ec1c82cb8d64f2f2551fe7` | [Build, tests and installation](https://github.com/kg7hf/modem-terminal/blob/4db417c1a0c5bebdb7ec1c82cb8d64f2f2551fe7/docs/build-and-test.md) |
-| [waveform-generator](https://github.com/kg7hf/waveform-generator) | `bdb6ac3217cba8b1052b2fcbdec5dbf06535a02c` | [Project guide](https://github.com/kg7hf/waveform-generator/blob/bdb6ac3217cba8b1052b2fcbdec5dbf06535a02c/README.md) |
+| [modem-firmware](https://github.com/kg7hf/modem-firmware) | `ac544542c8479a1da3794c442dcdad9710908908` | [Dependencies, board builds and host tests](https://github.com/kg7hf/modem-firmware/blob/ac544542c8479a1da3794c442dcdad9710908908/docs/public/build-and-test.md) |
+| [modem-terminal](https://github.com/kg7hf/modem-terminal) | `4f12cb4fc45ece3ab55c496598cd43bc41ed2cdd` | [Build, tests and installation](https://github.com/kg7hf/modem-terminal/blob/4f12cb4fc45ece3ab55c496598cd43bc41ed2cdd/docs/build-and-test.md) |
+| [waveform-generator](https://github.com/kg7hf/waveform-generator) | `b80a48d9c5e7f9f66623bed5814125ea76e4d7b7` | [Project guide](https://github.com/kg7hf/waveform-generator/blob/b80a48d9c5e7f9f66623bed5814125ea76e4d7b7/README.md) |
 
 For each repository, run `git clone https://github.com/kg7hf/PROJECT.git`
 then `git -C PROJECT checkout FULL_REVISION` using its row above. Initialize
