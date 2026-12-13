@@ -8,12 +8,12 @@ select the listed commit when comparing results with this set.
 
 | Project | Revision | Build and test instructions |
 |---|---|---|
-| [modem-core](https://github.com/kg7hf/modem-core) | `9d333b2ed749ea12702083eef3abd5f9b14640b4` | [Contributor guide](https://github.com/kg7hf/modem-core/blob/9d333b2ed749ea12702083eef3abd5f9b14640b4/CONTRIBUTING.md) |
-| [radio-control](https://github.com/kg7hf/radio-control) | `5a0c58067ae4c935d3b5010ed40d806f4d2e469e` | [Build and install](https://github.com/kg7hf/radio-control/blob/5a0c58067ae4c935d3b5010ed40d806f4d2e469e/README.md) |
+| [modem-core](https://github.com/kg7hf/modem-core) | `066305602abefad3599f15b6dbbbc1760db6f089` | [Contributor guide](https://github.com/kg7hf/modem-core/blob/066305602abefad3599f15b6dbbbc1760db6f089/CONTRIBUTING.md) |
+| [radio-control](https://github.com/kg7hf/radio-control) | `bc49d42215d5684ddface104c1affed7c67922fd` | [Build and install](https://github.com/kg7hf/radio-control/blob/bc49d42215d5684ddface104c1affed7c67922fd/README.md) |
 | [os-frameworks](https://github.com/kg7hf/os-frameworks) | `2e42869aaee7b96a6373931da098ac04462aaae5` | [Build and test](https://github.com/kg7hf/os-frameworks/blob/2e42869aaee7b96a6373931da098ac04462aaae5/docs/public-build.md) |
-| [modem-firmware](https://github.com/kg7hf/modem-firmware) | `889d803ec0e0fb22d0afe6ba60f65bc286f9ed81` | [Dependencies, board builds and host tests](https://github.com/kg7hf/modem-firmware/blob/889d803ec0e0fb22d0afe6ba60f65bc286f9ed81/docs/public/build-and-test.md) |
-| [modem-terminal](https://github.com/kg7hf/modem-terminal) | `462820a66c7bf1cf77f273af137715a882ea7465` | [Build, tests and installation](https://github.com/kg7hf/modem-terminal/blob/462820a66c7bf1cf77f273af137715a882ea7465/docs/build-and-test.md) |
-| [waveform-generator](https://github.com/kg7hf/waveform-generator) | `350a8a1ac9281b92f8822f0c77c0e6eed9e82676` | [Project guide](https://github.com/kg7hf/waveform-generator/blob/350a8a1ac9281b92f8822f0c77c0e6eed9e82676/README.md) |
+| [modem-firmware](https://github.com/kg7hf/modem-firmware) | `afdda6b0db6499f360ddb43b9eba0646902bd0ea` | [Dependencies, board builds and host tests](https://github.com/kg7hf/modem-firmware/blob/afdda6b0db6499f360ddb43b9eba0646902bd0ea/docs/public/build-and-test.md) |
+| [modem-terminal](https://github.com/kg7hf/modem-terminal) | `430d3dff2fbe9398e7a0f987836773532cff93ec` | [Build, tests and installation](https://github.com/kg7hf/modem-terminal/blob/430d3dff2fbe9398e7a0f987836773532cff93ec/docs/build-and-test.md) |
+| [waveform-generator](https://github.com/kg7hf/waveform-generator) | `8a1c44095d47ca3beef0c6e3eb56896532af359a` | [Project guide](https://github.com/kg7hf/waveform-generator/blob/8a1c44095d47ca3beef0c6e3eb56896532af359a/README.md) |
 
 For each repository, run `git clone https://github.com/kg7hf/PROJECT.git`
 then `git -C PROJECT checkout FULL_REVISION` using its row above. Initialize
