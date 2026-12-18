@@ -8,11 +8,11 @@ select the listed commit when comparing results with this set.
 
 | Project | Revision | Build and test instructions |
 |---|---|---|
-| [modem-core](https://github.com/kg7hf/modem-core) | `e12e6460b83b9d9a9f49a8ffb44ed39d8cbb72c9` | [Contributor guide](https://github.com/kg7hf/modem-core/blob/e12e6460b83b9d9a9f49a8ffb44ed39d8cbb72c9/CONTRIBUTING.md) |
+| [modem-core](https://github.com/kg7hf/modem-core) | `755155f8564eb339c20cdf3dba18741e38aa7bc3` | [Contributor guide](https://github.com/kg7hf/modem-core/blob/755155f8564eb339c20cdf3dba18741e38aa7bc3/CONTRIBUTING.md) |
 | [radio-control](https://github.com/kg7hf/radio-control) | `d525c0f48e4677a3689ad046e6f09810e2899174` | [Build and install](https://github.com/kg7hf/radio-control/blob/d525c0f48e4677a3689ad046e6f09810e2899174/README.md) |
 | [os-frameworks](https://github.com/kg7hf/os-frameworks) | `2e42869aaee7b96a6373931da098ac04462aaae5` | [Build and test](https://github.com/kg7hf/os-frameworks/blob/2e42869aaee7b96a6373931da098ac04462aaae5/docs/public-build.md) |
-| [modem-firmware](https://github.com/kg7hf/modem-firmware) | `e8a35d7a62e998900a74bc13fce4b0d6a63192ea` | [Dependencies, board builds and host tests](https://github.com/kg7hf/modem-firmware/blob/e8a35d7a62e998900a74bc13fce4b0d6a63192ea/docs/public/build-and-test.md) |
-| [modem-terminal](https://github.com/kg7hf/modem-terminal) | `cd082e4b47e859073e18fec748fdd0dde0528219` | [Build, tests and installation](https://github.com/kg7hf/modem-terminal/blob/cd082e4b47e859073e18fec748fdd0dde0528219/docs/build-and-test.md) |
+| [modem-firmware](https://github.com/kg7hf/modem-firmware) | `447e3a10d70f5875d2a1f0ae90320f93a8b17bb4` | [Dependencies, board builds and host tests](https://github.com/kg7hf/modem-firmware/blob/447e3a10d70f5875d2a1f0ae90320f93a8b17bb4/docs/public/build-and-test.md) |
+| [modem-terminal](https://github.com/kg7hf/modem-terminal) | `411ace5ed631d361ba8fadb880255ff770ab334f` | [Build, tests and installation](https://github.com/kg7hf/modem-terminal/blob/411ace5ed631d361ba8fadb880255ff770ab334f/docs/build-and-test.md) |
 | [waveform-generator](https://github.com/kg7hf/waveform-generator) | `0db9e479171bfef1f29d1ae02a4b65406a18b18c` | [Project guide](https://github.com/kg7hf/waveform-generator/blob/0db9e479171bfef1f29d1ae02a4b65406a18b18c/README.md) |
 
 For each repository, run `git clone https://github.com/kg7hf/PROJECT.git`
